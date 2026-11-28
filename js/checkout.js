@@ -37,7 +37,10 @@ async function initCheckout() {
       const response = await fetch('api/orders', { method: 'POST',
         headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...payload, key: pending.key }) });
       const result = await response.json();
-      if (!response.ok) { status.textContent = result.error || 'ثبت سفارش ممکن نشد.'; return; }
+      if (!response.ok) {
+        status.textContent = (result.error || 'ثبت سفارش ممکن نشد.') + (result.orderId ? ' کد پیگیری: ' + result.orderId : '');
+        return;
+      }
       if (result.paymentUrl) {
         sessionStorage.setItem('mo_payment_cart', JSON.stringify({ id: result.orderId, items }));
         location.assign(result.paymentUrl);

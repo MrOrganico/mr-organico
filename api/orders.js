@@ -3,6 +3,7 @@ const { paymentLink } = require('../server/payment.cjs');
 
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
+  let order;
   try {
     if (req.method === 'GET') {
       if (!process.env.DATABASE_URL) return res.json({ available: false });
@@ -11,8 +12,14 @@ module.exports = async (req, res) => {
     }
     if (req.method !== 'POST') return res.setHeader('Allow', 'GET, POST').status(405).end();
     if (!req.headers['content-type']?.startsWith('application/json')) return res.status(415).end();
-    const order = await saveOrder(req.body);
+    order = await saveOrder(req.body);
     const payment = order.payment_method === 'online' ? await paymentLink(order.id) : {};
     return res.json({ orderId: order.id, total: Number(order.total), ...payment });
-  } catch (err) { return apiError(res, err); }
+  } catch (err) {
+    if (order) return res.status(err.status || 503).json({
+      error: 'سفارش ذخیره شد اما پرداخت تکمیل نشد. با همین مشخصات دوباره تلاش کنید یا با فروشگاه تماس بگیرید.',
+      orderId: order.id
+    });
+    return apiError(res, err);
+  }
 };

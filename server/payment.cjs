@@ -17,12 +17,8 @@ async function paymentLink(id) {
     if (order.paid_at) return { paid: true };
     let authority = order.authority;
     if (authority) {
-      const state = await gateway('inquiry', { authority });
-      if (state.code !== 100) fail(502, 'وضعیت پرداخت قبلی مشخص نشد. دوباره تلاش کنید.');
-      if (['PAID', 'VERIFIED'].includes(state.status)) {
-        await confirm(client, order);
-        return { paid: true };
-      }
+      const state = await reconcile(client, order);
+      if (state.paid) return { paid: true };
       if (['FAILED', 'REVERSED'].includes(state.status)) authority = null;
       else if (state.status !== 'IN_BANK') fail(502, 'وضعیت پرداخت قبلی مشخص نشد.');
     }
@@ -38,6 +34,23 @@ async function paymentLink(id) {
     return { paymentUrl: origin + '/pg/StartPay/' + authority };
   });
 }
+async function reconcile(client, order) {
+  if (order.paid_at) return { paid: true, ref: order.payment_ref };
+  if (!order.authority) return { paid: false };
+  const data = await gateway('inquiry', { authority: order.authority });
+  if (data.code !== 100) fail(502, 'وضعیت پرداخت قبلی مشخص نشد. دوباره تلاش کنید.');
+  if (['PAID', 'VERIFIED'].includes(data.status)) {
+    return { paid: true, ref: await confirm(client, order) };
+  }
+  return { paid: false, status: data.status };
+}
+async function reconcileOrder(id) {
+  return transaction(async client => {
+    const { rows: [order] } = await client.query('SELECT * FROM store_orders WHERE id=$1 FOR UPDATE', [id]);
+    if (!order || order.payment_method !== 'online') fail(404, 'سفارش آنلاین یافت نشد.');
+    return reconcile(client, order);
+  });
+}
 async function confirm(client, order) {
   const data = await gateway('verify', { authority: order.authority, amount: Number(order.total) * 10 });
   if (![100, 101].includes(data.code) || !/^[1-9]\d*$/.test(String(data.ref_id))) {
@@ -45,6 +58,7 @@ async function confirm(client, order) {
   }
   await client.query('UPDATE store_orders SET paid_at=now(), payment_ref=$1 WHERE id=$2 AND paid_at IS NULL',
     [String(data.ref_id), order.id]);
+  return String(data.ref_id);
 }
 async function verifyPayment(authority, status) {
   if (!validAuthority(authority)) fail(400, 'شناسه پرداخت نامعتبر است.');
@@ -58,4 +72,4 @@ async function verifyPayment(authority, status) {
     return order.id;
   });
 }
-module.exports = { paymentLink, verifyPayment };
+module.exports = { paymentLink, verifyPayment, reconcileOrder };

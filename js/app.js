@@ -62,7 +62,15 @@ function productThumb(p){
 /* ---------- سبد خرید ---------- */
 const Cart = {
   read(){ try{ return JSON.parse(localStorage.getItem('mo_cart') || '[]'); }catch{ return []; } },
-  write(items){ localStorage.setItem('mo_cart', JSON.stringify(items)); Cart.badge(); window.dispatchEvent(new Event('cartupdated')); },
+  generation(){ return localStorage.getItem('mo_cart_generation') || 'initial'; },
+  write(items){
+    if (!items.length && Cart.read().length) {
+      localStorage.setItem('mo_cart_generation', crypto.getRandomValues(new Uint32Array(4)).join('-'));
+    }
+    localStorage.setItem('mo_cart', JSON.stringify(items));
+    Cart.badge();
+    window.dispatchEvent(new Event('cartupdated'));
+  },
   add(id, qty = 1, w = null){
     const p = PRODUCTS.find(x => x.id === id);
     if(!p) return;

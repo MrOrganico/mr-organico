@@ -61,13 +61,20 @@ function productThumb(p){
 
 /* ---------- سبد خرید ---------- */
 const Cart = {
-  read(){ try{ return JSON.parse(localStorage.getItem('mo_cart') || '[]'); }catch{ return []; } },
-  generation(){ return localStorage.getItem('mo_cart_generation') || 'initial'; },
+  snapshot(){
+    try {
+      const stored = JSON.parse(localStorage.getItem('mo_cart') || '[]');
+      if (Array.isArray(stored)) return { generation: 'initial', items: stored };
+      if (stored && typeof stored.generation === 'string' && Array.isArray(stored.items)) return stored;
+    } catch { /* An invalid local cart starts empty. */ }
+    return { generation: 'initial', items: [] };
+  },
+  read(){ return Cart.snapshot().items; },
   write(items){
-    if (!items.length && Cart.read().length) {
-      localStorage.setItem('mo_cart_generation', crypto.getRandomValues(new Uint32Array(4)).join('-'));
-    }
-    localStorage.setItem('mo_cart', JSON.stringify(items));
+    const previous = Cart.snapshot();
+    const generation = !items.length && previous.items.length
+      ? crypto.getRandomValues(new Uint32Array(4)).join('-') : previous.generation;
+    localStorage.setItem('mo_cart', JSON.stringify({ generation, items }));
     Cart.badge();
     window.dispatchEvent(new Event('cartupdated'));
   },
@@ -94,7 +101,7 @@ const Cart = {
   remove(id){ Cart.write(Cart.read().filter(x => x.id !== id)); },
   clear(){ Cart.write([]); },
   count(){ return Cart.read().reduce((s, x) => s + x.qty, 0); },
-  total(){ return Cart.read().reduce((s, x) => {
+  total(items = Cart.read()){ return items.reduce((s, x) => {
       const p = PRODUCTS.find(y => y.id === x.id);
       return s + (p ? priceFor(p, x.w || (p.kiloPrice ? 100 : null)) * x.qty : 0);
     }, 0); },

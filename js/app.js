@@ -147,6 +147,7 @@ const I = {
 };
 
 /* ---------- رندر هدر و فوتر ---------- */
+const STORE_EMAIL = 'info.mr.organico@gmail.com';
 const PHONE = '09109204131';
 const PHONE_INTL = '+989109204131';
 const WA_LINK = `https://wa.me/${PHONE_INTL.replace('+','')}`;
@@ -250,7 +251,7 @@ function renderFooter(){
             <h4>ارتباط با ما</h4>
             <ul class="footer-contact">
               <li>${I.phone}<a href="tel:${PHONE_INTL}">${PHONE}</a></li>
-              <li>${I.mail}<a href="mailto:info.mr.organico@gmail.com">info.mr.organico@gmail.com</a></li>
+              <li>${I.mail}<a href="mailto:${STORE_EMAIL}">${STORE_EMAIL}</a></li>
               <li>${I.globe}صادرات به منطقه و بازار جهانی</li>
               <li>${I.headset}پشتیبانی همه‌روزه ۹ تا ۲۱</li>
             </ul>

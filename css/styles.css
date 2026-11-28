@@ -1122,3 +1122,6 @@ footer.site{ background:var(--bg-2); border-top:1px solid var(--line); margin-to
 
 /* دسترسی بهتر دکمه افزودن به سبد در موبایل (حداقل ۴۶px) */
 @media(max-width:600px){ .add-btn{ width:46px; height:46px; } .add-btn svg{ width:21px; height:21px; } }
+#invoicePanel { margin-top: 1.5rem; }
+.invoice-text { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; line-height: 1.9; margin: 1rem 0; }
+.invoice-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }

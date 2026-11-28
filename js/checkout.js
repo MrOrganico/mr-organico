@@ -18,6 +18,7 @@ async function initCheckout() {
     button.disabled = true;
     status.textContent = 'در حال ثبت سفارش…';
     try {
+      const generation = Cart.generation();
       const items = Cart.read();
       const subtotal = Cart.total();
       const customer = {};
@@ -29,7 +30,7 @@ async function initCheckout() {
       // Persist only a digest and a random key, so retrying a lost response is safe.
       const bytes = new TextEncoder().encode(JSON.stringify(payload));
       const digest = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))).join('.');
-      const pendingSlot = 'mo_pending_order:' + digest;
+      const pendingSlot = 'mo_pending_order:' + generation + ':' + digest;
       function getKey() {
         const existing = localStorage.getItem(pendingSlot);
         if (existing) return existing;
@@ -46,11 +47,11 @@ async function initCheckout() {
         return;
       }
       if (result.paymentUrl) {
-        localStorage.setItem('mo_payment_cart:' + result.orderId, JSON.stringify({ pendingSlot, key, items }));
+        localStorage.setItem('mo_payment_cart:' + result.orderId, JSON.stringify({ pendingSlot, key, items, generation }));
         location.assign(result.paymentUrl);
         return;
       }
-      if (JSON.stringify(Cart.read()) === JSON.stringify(items)) Cart.clear();
+      if (Cart.generation() === generation && JSON.stringify(Cart.read()) === JSON.stringify(items)) Cart.clear();
       if (localStorage.getItem(pendingSlot) === key) localStorage.removeItem(pendingSlot);
       localStorage.removeItem('mo_payment_cart:' + result.orderId);
       initCartPage();

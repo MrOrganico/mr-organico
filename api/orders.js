@@ -12,7 +12,8 @@ module.exports = async (req, res) => {
     }
     if (req.method !== 'POST') return res.setHeader('Allow', 'GET, POST').status(405).end();
     if (!req.headers['content-type']?.startsWith('application/json')) return res.status(415).end();
-    order = await saveOrder(req.body);
+    const address = process.env.VERCEL === '1' ? req.headers['x-vercel-forwarded-for'] : req.socket?.remoteAddress;
+    order = await saveOrder(req.body, address || 'unknown');
     const payment = order.payment_method === 'online' ? await paymentLink(order.id) : {};
     return res.json({ orderId: order.id, total: Number(order.total), ...payment });
   } catch (err) {

@@ -13,10 +13,10 @@
 <link rel="canonical" href="https://organico.cam/cart.html">
   <link rel="alternate" hreflang="fa" href="https://organico.cam/cart.html">
   <link rel="alternate" hreflang="x-default" href="https://organico.cam/cart.html">
-<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192.png">
-<link rel="icon" type="image/png" sizes="512x512" href="images/favicon-512.png">
-<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/images/favicon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/images/favicon-512.png">
+<link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
 <meta name="keywords" content="توتون ارگانیک, برگ توتون طبیعی, organic tobacco, توتون خالص, Mr Organico, میستر ارگانیک, خرید توتون, پیپ دست‌ساز, سبد خرید, پرداخت, تسویه حساب, cart, checkout">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta property="og:type" content="website">
@@ -26,14 +26,14 @@
 <meta property="og:title" content="سبد خرید | Mr Organico">
 <meta property="og:description" content="سبد خرید Mr Organico؛ بررسی سفارش، اعمال تخفیف باشگاه مشتریان و ادامه فرآیند خرید توتون ارگانیک و لوازم جانبی پیپ.">
 <meta property="og:url" content="https://organico.cam/cart.html">
-<meta property="og:image" content="https://organico.cam/images/og-image.jpg">
+<meta property="og:image" content="https://organico.cam/assets/images/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Mr Organico — لوگوی رسمی برند">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="سبد خرید | Mr Organico">
 <meta name="twitter:description" content="سبد خرید Mr Organico؛ بررسی سفارش، اعمال تخفیف باشگاه مشتریان و ادامه فرآیند خرید توتون ارگانیک و لوازم جانبی پیپ.">
-<meta name="twitter:image" content="https://organico.cam/images/og-image.jpg">
+<meta name="twitter:image" content="https://organico.cam/assets/images/og-image.jpg">
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/styles.css">
 <script type="application/ld+json">
@@ -85,8 +85,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <div class="field"><label>شهر *</label><input id="coCity" placeholder="مثلاً تهران"></div>
         <div class="field"><label>آدرس دقیق (اختیاری)</label><textarea id="coAddr" placeholder="خیابان، کوچه، پلاک..."></textarea></div>
         <div id="cartSums"></div>
+        <div id="orderCheckout" hidden>
+          <button class="btn btn-gold btn-block" type="button" id="placeOrder"></button>
+        </div>
+        <p id="orderStatus" role="status" aria-live="polite"></p>
         <p style="font-size:.78rem;color:var(--ink-soft);margin-top:14px;line-height:1.9">
-          پس از ثبت، سفارش شما در واتساپ باز می‌شود؛ کارشناس ما برای تأیید نهایی و هماهنگی پرداخت تماس می‌گیرد.
+          در سفارش واتساپی، پیام آماده‌شده را برای فروشگاه بفرستید تا کارشناس با شما تماس بگیرد.
         </p>
         <a class="btn btn-ghost btn-block" style="margin-top:12px" href="tel:+989109204131">📞 سفارش تلفنی: 09109204131</a>
       </div>
@@ -101,11 +105,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <script src="js/articles.js"></script>
 <script src="js/app.js"></script>
 <script src="js/shop.js"></script>
+<script src="js/checkout.js"></script>
 <script>
   renderHeader('cart.html');
   renderFooter();
   ageGate();
   initCartPage();
+  initCheckout();
 </script>
 </body>
 </html>

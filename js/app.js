@@ -62,7 +62,7 @@ function productThumb(p){
 /* ---------- سبد خرید ---------- */
 const Cart = {
   read(){ try{ return JSON.parse(localStorage.getItem('mo_cart') || '[]'); }catch{ return []; } },
-  write(items){ localStorage.setItem('mo_cart', JSON.stringify(items)); Cart.badge(); },
+  write(items){ localStorage.setItem('mo_cart', JSON.stringify(items)); Cart.badge(); window.dispatchEvent(new Event('cartupdated')); },
   add(id, qty = 1, w = null){
     const p = PRODUCTS.find(x => x.id === id);
     if(!p) return;
@@ -151,7 +151,7 @@ function renderHeader(active){
       <div class="container nav">
         <a class="logo" href="index.html">
           <span class="logo-mark orb-mark">
-            <img src="images/logo-512.webp" alt="آرم دایره‌ای Mr Organico">
+            <img src="assets/images/logo-512.webp" alt="آرم دایره‌ای Mr Organico">
           </span>
           <span class="logo-text"><strong>Mr Organico</strong><span>ارگانیک • اصیل • خالص</span></span>
         </a>
@@ -194,7 +194,7 @@ function renderFooter(){
         <div class="footer-grid">
           <div class="footer-about">
             <a class="logo" href="index.html">
-              <span class="logo-mark orb-mark"><img src="images/logo-512.webp" alt="آرم دایره‌ای Mr Organico"></span>
+              <span class="logo-mark orb-mark"><img src="assets/images/logo-512.webp" alt="آرم دایره‌ای Mr Organico"></span>
               <span class="logo-text"><strong>Mr Organico</strong><span>ارگانیک • اصیل • خالص</span></span>
             </a>
             <p>مرجع تخصصی توتون ارگانیک، برگ طبیعی و پیپ دست‌ساز — بدون هیچ افزودنی و ماده شیمیایی. از مزرعه تا بسته‌بندی، تحت نظارت کامل.</p>

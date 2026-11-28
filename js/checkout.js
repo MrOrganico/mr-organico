@@ -29,10 +29,10 @@ async function initCheckout() {
       // Persist only a digest and a random key, so retrying a lost response is safe.
       const bytes = new TextEncoder().encode(JSON.stringify(payload));
       const digest = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))).join('.');
-      let pending = JSON.parse(sessionStorage.getItem('mo_pending_order') || 'null');
+      let pending = JSON.parse(localStorage.getItem('mo_pending_order') || 'null');
       if (pending?.digest !== digest) {
         pending = { digest, key: crypto.randomUUID() };
-        sessionStorage.setItem('mo_pending_order', JSON.stringify(pending));
+        localStorage.setItem('mo_pending_order', JSON.stringify(pending));
       }
       const response = await fetch('api/orders', { method: 'POST',
         headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...payload, key: pending.key }) });
@@ -42,12 +42,12 @@ async function initCheckout() {
         return;
       }
       if (result.paymentUrl) {
-        sessionStorage.setItem('mo_payment_cart', JSON.stringify({ id: result.orderId, items }));
+        localStorage.setItem('mo_payment_cart', JSON.stringify({ id: result.orderId, items }));
         location.assign(result.paymentUrl);
         return;
       }
       if (JSON.stringify(Cart.read()) === JSON.stringify(items)) Cart.clear();
-      sessionStorage.removeItem('mo_pending_order');
+      localStorage.removeItem('mo_pending_order');
       initCartPage();
       status.textContent = (result.paid ? 'پرداخت تأیید شد.' : 'سفارش ثبت شد. برای هماهنگی پرداخت با شما تماس می‌گیریم.') +
         ' کد پیگیری: ' + result.orderId;

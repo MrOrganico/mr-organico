@@ -54,14 +54,14 @@ test('checkout, fulfillment and gateway confirmation with PostgreSQL', {
   assert.deepEqual(stored.items.map(({ qty, w }) => [qty, w]), [[2, 100]]);
   const list = (await call(manage, 'GET', { headers })).body.orders;
   assert.equal(list.find(o => o.id === first.body.orderId).customer.phone, '09000000000');
-  assert.equal((await call(manage, 'POST', { headers, body: { id: first.body.orderId } })).body.shipped, true);
+  assert.equal((await call(manage, 'POST', { headers, body: { id: first.body.orderId, action: 'ship' } })).body.shipped, true);
 
   process.env.ZARINPAL_MERCHANT_ID = randomUUID();
   const authority = 'A' + randomUUID().replaceAll('-', '') + '000';
-  let requests = 0, verifies = 0, code = -51;
+  let requests = 0, verifies = 0, code = -51, inquiry = 'IN_BANK';
   t.mock.method(globalThis, 'fetch', async (url, options) => {
     const data = JSON.parse(options.body);
-    if (url.endsWith('/inquiry.json')) return Response.json({ data: { status: 'IN_BANK', code: 100 } });
+    if (url.endsWith('/inquiry.json')) return Response.json({ data: { status: inquiry, code: 100 } });
     assert.equal(data.amount, 50000000);
     if (url.endsWith('/request.json')) {
       requests++;
@@ -80,7 +80,7 @@ test('checkout, fulfillment and gateway confirmation with PostgreSQL', {
   assert.deepEqual(payment.body, same.body);
   assert.equal(requests, 1);
   assert.equal(payment.body.paymentUrl, 'https://payment.zarinpal.com/pg/StartPay/' + authority);
-  const shipment = { headers, body: { id: payment.body.orderId } };
+  const shipment = { headers, body: { id: payment.body.orderId, action: 'ship' } };
   assert.equal((await call(manage, 'POST', shipment)).code, 409);
   const callback = { query: { Authority: authority, Status: 'NOK' } };
   assert.equal((await call(receipt, 'GET', callback)).code, 400);
@@ -89,6 +89,9 @@ test('checkout, fulfillment and gateway confirmation with PostgreSQL', {
   assert.equal((await call(receipt, 'GET', callback)).code, 409);
   assert.equal((await call(manage, 'POST', shipment)).code, 409);
   code = 101; // Provider verified on a prior attempt whose response was lost.
+  inquiry = 'PAID';
+  const reconcile = await call(manage, 'POST', { headers, body: { id: payment.body.orderId, action: 'reconcile' } });
+  assert.deepEqual(reconcile.body, { paid: true, ref: '123456' });
   const confirmed = await call(receipt, 'GET', callback);
   assert.equal(confirmed.code, 200);
   assert.ok(confirmed.body.includes(payment.body.orderId));

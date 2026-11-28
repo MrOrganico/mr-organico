@@ -8,7 +8,7 @@
     if (!response.ok) throw Error(response.status === 401 ? 'کلید مدیریت پذیرفته نشد.' : 'دریافت یا ذخیره سفارش ممکن نشد.');
     return response.json();
   }
-  function appendOrder(order) {
+  function orderCard(order) {
     const card = document.createElement('section');
     card.className = 'cart-box';
     function line(text, tag = 'p') {
@@ -36,19 +36,36 @@
       ship.onclick = async () => {
         ship.disabled = true;
         try {
-          await request('', { method: 'POST', body: JSON.stringify({ id: order.id }) });
+          await request('', { method: 'POST', body: JSON.stringify({ id: order.id, action: 'ship' }) });
           ship.replaceWith(document.createTextNode('ارسال شده'));
         } catch (err) { status.textContent = err.message; ship.disabled = false; }
       };
       card.append(ship);
     }
-    orders.append(card);
+    if (!order.paid_at && order.payment_method === 'online') {
+      const check = document.createElement('button');
+      check.className = 'btn btn-ghost';
+      check.textContent = 'استعلام پرداخت';
+      check.onclick = async () => {
+        check.disabled = true;
+        try {
+          const result = await request('', { method: 'POST', body: JSON.stringify({ id: order.id, action: 'reconcile' }) });
+          if (result.paid) {
+            card.replaceWith(orderCard({ ...order, paid_at: true, payment_ref: result.ref }));
+            status.textContent = 'پرداخت تأیید شد.';
+          } else status.textContent = 'درگاه هنوز پرداخت موفقی برای این سفارش گزارش نکرده است.';
+        } catch (err) { status.textContent = err.message; }
+        finally { check.disabled = false; }
+      };
+      card.append(check);
+    }
+    return card;
   }
   async function load() {
     byId('more').disabled = true;
     try {
       const result = await request(next ? '?before=' + encodeURIComponent(next) : '');
-      result.orders.forEach(appendOrder);
+      result.orders.forEach(order => orders.append(orderCard(order)));
       next = result.next;
       byId('more').hidden = !next;
       byId('login').hidden = true;

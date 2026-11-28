@@ -28,8 +28,9 @@ test('checkout, fulfillment and gateway confirmation with PostgreSQL', {
   await pool.query(fs.readFileSync(require.resolve('../server/schema.sql'), 'utf8'));
   const key = randomUUID();
   const onlineKey = randomUUID();
+  const legacyKey = randomUUID();
   t.after(async () => {
-    await pool.query('DELETE FROM store_orders WHERE checkout_key=ANY($1::uuid[])', [[key, onlineKey]]);
+    await pool.query('DELETE FROM store_orders WHERE checkout_key=ANY($1::uuid[])', [[key, onlineKey, legacyKey]]);
     await pool.end();
   });
   const body = { key, customer: { name: 'آزمایشی', phone: '۰۹۰۰۰۰۰۰۰۰۰', city: 'تهران' },
@@ -46,6 +47,11 @@ test('checkout, fulfillment and gateway confirmation with PostgreSQL', {
   assert.deepEqual(first.body, retry.body);
   assert.equal(first.body.total, body.expectedTotal);
   assert.equal((await call(orders, 'POST', { body: { ...body, customer: { ...body.customer, city: 'قم' } } })).code, 409);
+  const legacy = { ...body, key: legacyKey, items: [{ id: 't15', qty: 1, w: null }, { id: 't15', qty: 1, w: 100 }], expectedTotal: 10000000 };
+  const restored = await call(orders, 'POST', { body: legacy });
+  assert.equal(restored.code, 200);
+  const stored = (await pool.query('SELECT items FROM store_orders WHERE id=$1', [restored.body.orderId])).rows[0];
+  assert.deepEqual(stored.items.map(({ qty, w }) => [qty, w]), [[2, 100]]);
   const list = (await call(manage, 'GET', { headers })).body.orders;
   assert.equal(list.find(o => o.id === first.body.orderId).customer.phone, '09000000000');
   assert.equal((await call(manage, 'POST', { headers, body: { id: first.body.orderId } })).body.shipped, true);

@@ -21,7 +21,8 @@ function invoiceDetails(customer, items) {
   lines.push('', 'جمع کالاها: ' + PRICE_FMT(subtotal) + ' تومان',
     'ارسال: ' + (shipping ? PRICE_FMT(shipping) + ' تومان' : 'رایگان'),
     'مبلغ پیش‌فاکتور: ' + PRICE_FMT(subtotal + shipping) + ' تومان',
-    'روش پرداخت: کارت‌به‌کارت پس از هماهنگی با فروشگاه');
+    'روش پرداخت: کارت‌به‌کارت پس از هماهنگی با فروشگاه',
+    'وضعیت: در انتظار تأیید پرداخت توسط فروشگاه');
   return lines.join('\n');
 }
 
@@ -37,9 +38,10 @@ function invoiceView() {
     const fullMail = mail + '&body=' + encodeURIComponent(text);
     const longMail = fullMail.length > 1900;
     byId('invoiceText').textContent = text;
-    byId('invoiceHint').textContent = longMail
-      ? 'فاکتور را کپی کنید یا فایل متنی را ذخیره کنید. سپس آن را در ایمیل فروشگاه قرار دهید و ارسال کنید.'
-      : 'پیش‌فاکتور را بررسی کنید، سپس ایمیل را باز کنید و دکمهٔ ارسال را بزنید.';
+    byId('invoiceHint').textContent = (longMail
+      ? 'متن فاکتور را در ایمیل کپی یا فایل متنی آن را پیوست کنید.'
+      : 'پیش‌فاکتور را بررسی کنید، سپس ایمیل را باز کنید و دکمهٔ ارسال را بزنید.') +
+      ' ایمیل فروشگاه: ' + STORE_EMAIL;
     byId('emailInvoice').href = longMail ? mail : fullMail;
     byId('emailReceipt').href = 'mailto:' + STORE_EMAIL + '?subject=' +
       encodeURIComponent('رسید کارت‌به‌کارت ' + id) + '&body=' +
@@ -61,7 +63,9 @@ function invoiceView() {
   if (current && typeof current.id === 'string' && typeof current.details === 'string') show(current, false);
   return (details, generation, orderId) => {
     if (!current || current.details !== details || current.generation !== generation || (orderId && current.id !== orderId)) {
-      current = { details, generation, id: orderId || 'MO-' + crypto.randomUUID(),
+      const reference = orderId || 'MO-' + Array.from(crypto.getRandomValues(new Uint16Array(3)),
+        n => n.toString(16).padStart(4, '0')).join('-').toUpperCase();
+      current = { details, generation, id: reference,
         date: new Date().toLocaleString('fa-IR', { timeZone: 'Asia/Tehran' }) };
       try { sessionStorage.setItem('mo_last_invoice', JSON.stringify(current)); } catch { /* Still available to copy or save. */ }
     }

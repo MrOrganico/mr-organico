@@ -55,6 +55,7 @@ test('checkout, fulfillment and gateway confirmation with PostgreSQL', {
   let requests = 0, verifies = 0, code = -51;
   t.mock.method(globalThis, 'fetch', async (url, options) => {
     const data = JSON.parse(options.body);
+    if (url.endsWith('/inquiry.json')) return Response.json({ data: { status: 'IN_BANK', code: 100 } });
     assert.equal(data.amount, 50000000);
     if (url.endsWith('/request.json')) {
       requests++;

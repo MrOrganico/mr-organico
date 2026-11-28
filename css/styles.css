@@ -66,6 +66,7 @@ input,textarea,select{ font-family:inherit; font-size:inherit; color:inherit; }
 .btn-green{ background:linear-gradient(135deg,#3aa5c4,var(--leaf)); color:#fff; }
 .btn-green:hover{ transform:translateY(-2px); }
 .btn-block{ width:100%; }
+.btn[hidden]{ display:none; }
 .btn:disabled{ opacity:.45; cursor:not-allowed; transform:none !important; }
 
 /* ---------- هدر ---------- */

@@ -4,32 +4,6 @@
 
 const qs = new URLSearchParams(location.search);
 
-/* ---------- سیستم وزن و قیمت توتون‌های فله ---------- */
-const W_OPTIONS = [50, 100, 200, 300, 500, 1000];
-const W_LABEL = { 50:'۵۰ گرم', 100:'۱۰۰ گرم', 200:'۲۰۰ گرم', 300:'۳۰۰ گرم', 500:'نیم‌کیلو', 1000:'۱ کیلو' };
-
-/* قیمت هر وزن: اولویت با قیمت دستی PDF، سپس فرمول‌ها.
-   قیمت کیلویی: از kiloPrice یا (برای توتون‌های بسته‌ای قدیمی) قیمت × ۱۰ استخراج می‌شود
-   فرمول ۵۰ گرمی: قیمت کیلویی تقسیم بر ۲۰ × ۱.۲ (خرده‌فروشی ۲۰٪ بیشتر) */
-function kiloOf(p){
-  return p.kiloPrice || (p.cat === 'tobacco' && p.price ? p.price * 10 : 0);
-}
-function priceFor(p, w){
-  const kilo = kiloOf(p);
-  if(kilo){
-    const g = w || 100;
-    if(p.prices && p.prices[g] != null) return p.prices[g];
-    if(g === 1000) return kilo;
-    if(g === 500)  return Math.round(kilo / 2000) * 1000;
-    let v = kilo * g / 1000;
-    if(g === 50) v *= 1.2;
-    return Math.round(v / 1000) * 1000;
-  }
-  return p.price || 0;
-}
-const hasWeights = p => !!kiloOf(p);
-const minWeightPrice = p => Math.min(...W_OPTIONS.map(g => priceFor(p, g)));
-
 /* ---------- کارت محصول ---------- */
 function productCard(p, i = 0){
   const off = p.oldPrice && p.price > 0 ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
@@ -49,7 +23,7 @@ function productCard(p, i = 0){
     </div>
     <div class="p-body">
       <span class="p-cat">${CATEGORIES[p.cat].name}</span>
-      <a class="p-name" href="product.html?id=${p.id}">${p.name}</a>
+      <a class="p-name" href="${productUrl(p.id)}">${p.name}</a>
       <div class="p-foot">
         <div class="p-price">
           ${oos
@@ -143,137 +117,13 @@ function productReviews(p){
   return { base, mine };
 }
 
-/* ═══════════ سئوی داینامیک صفحه محصول ═══════════
-   title / meta description / canonical / JSON-LD بر اساس محصول انتخاب‌شده */
-function injectProductSEO(p){
-  const BASE = 'https://organico.cam/';
-  const url  = `${BASE}product.html?id=${encodeURIComponent(p.id)}`;
-  const name = p.name.replace(/[<>&"]/g, '');
-  const cat  = (CATEGORIES[p.cat] || {}).name || 'محصول';
-  const desc = `${name} — ${cat} از Mr Organico${p.origin ? ' (' + p.origin + ')' : ''}. ` +
-               `${p.weight ? 'وزن: ' + p.weight + '. ' : ''}` +
-               `بدون مواد افزودنی و شیمیایی، بسته‌بندی زیپ‌دار و ارسال سراسر ایران. خرید توتون ارگانیک و پیپ دست‌ساز.`;
-  const jdesc = desc.replace(/[<>&"]/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
-
-  const setMeta = (sel, attr, val, createTag) => {
-    let el = document.head.querySelector(sel);
-    if(!el && createTag){ el = document.createElement(createTag.tag); createTag.attrs.forEach(([k, v]) => el.setAttribute(k, v)); document.head.appendChild(el); }
-    if(el) el.setAttribute(attr, val);
-  };
-
-  setMeta('meta[name="description"]', 'content', jdesc, { tag:'meta', attrs:[['name','description']] });
-  setMeta('meta[property="og:title"]', 'content', jdesc ? `${name} | Mr Organico` : '', { tag:'meta', attrs:[['property','og:title']] });
-  setMeta('meta[property="og:description"]', 'content', jdesc, { tag:'meta', attrs:[['property','og:description']] });
-  setMeta('meta[property="og:url"]', 'content', url, { tag:'meta', attrs:[['property','og:url']] });
-  setMeta('meta[property="og:type"]', 'content', 'product', { tag:'meta', attrs:[['property','og:type']] });
-  setMeta('meta[name="twitter:title"]', 'content', `${name} | Mr Organico`, { tag:'meta', attrs:[['name','twitter:title']] });
-  setMeta('meta[name="twitter:description"]', 'content', jdesc, { tag:'meta', attrs:[['name','twitter:description']] });
-  setMeta('link[rel="canonical"]', 'href', url, { tag:'link', attrs:[['rel','canonical']] });
-
-  /* ???? ?????? ?????? ???? (per-product SEO) */
-  const kw = [name, cat, p.origin, p.brand, p.sub, 'Mr Organico', '????? ???????', 'organic tobacco', '????? ?????', '????? ??????'].filter(Boolean).join(', ');
-  setMeta('meta[name="keywords"]', 'content', kw, { tag:'meta', attrs:[['name','keywords']] });
-
-  /* alt ???? ??? ???? ?????? */
-  const galImg = document.querySelector('#galMain img');
-  if (galImg) galImg.setAttribute('alt', `${name} - ${cat} Mr Organico`);
-
-  /* og:image:alt ? twitter:image:alt */
-  setMeta('meta[property="og:image:alt"]', 'content', `${name} - ${cat}`, { tag:'meta', attrs:[['property','og:image:alt']] });
-  setMeta('meta[name="twitter:image:alt"]', 'content', `${name} - ${cat}`, { tag:'meta', attrs:[['name','twitter:image:alt']] });
-
-  /* قیمت نمایشی واقعی برای اسکیما */
-  const kilo = kiloOf(p);
-  const hasOffer = !!(p.price || kilo) && p.stock !== false;
-  const offerPrice = p.price || (kilo ? priceFor(p, 100) : 0);
-  const availability = p.stock === false
-    ? 'https://schema.org/OutOfStock'
-    : 'https://schema.org/InStock';
-
-   const ld = {
-     '@context': 'https://schema.org',
-     '@type': 'Product',
-     name,
-     image: p.img ? [`${BASE}${p.img}`, `${BASE}images/og-image.jpg`] : [`${BASE}images/og-image.jpg`],
-     description: jdesc,
-     sku: p.id,
-     mpn: p.id,
-     brand: { '@type': 'Brand', name: 'Mr Organico', alternateName: 'مستر ارگانیکو' },
-     category: cat,
-     material: p.cat === 'tobacco' ? 'توتون طبیعی بدون افزودنی' : (p.cat === 'accessory' ? 'فلز / چوب / چرم / پلاستیک' : undefined),
-     size: p.weight || p.unit || undefined,
-     audience: { '@type': 'PeopleAudience', suggestedMinimumAge: 18 },
-     aggregateRating: undefined,
-     additionalProperty: p.origin ? [{ '@type': 'PropertyValue', name: 'Origin', value: p.origin }] : undefined,
-     offers: hasOffer ? {
-       '@type': 'Offer',
-       url,
-       priceCurrency: 'IRR',
-       price: String(offerPrice),
-       priceValidUntil: new Date(Date.now() + 30*24*60*60*1000).toISOString().split('T')[0],
-       availability,
-       itemCondition: 'https://schema.org/NewCondition',
-       seller: { '@type': 'Organization', name: 'Mr Organico', url: BASE },
-       shippingDetails: {
-         '@type': 'OfferShippingDetails',
-         shippingRate: { '@type': 'MonetaryAmount', value: '0', currency: 'IRR' },
-         shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'IR' },
-         deliveryTime: { '@type': 'ShippingDeliveryTime', handlingTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 2, unitCode: 'DAY' }, transitTime: { '@type': 'QuantitativeValue', minValue: 2, maxValue: 5, unitCode: 'DAY' } }
-       },
-       hasMerchantReturnPolicy: {
-         '@type': 'MerchantReturnPolicy',
-         applicableCountry: 'IR',
-         returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
-         merchantReturnDays: 7,
-         returnMethod: 'https://schema.org/ReturnByMail',
-         returnFees: 'https://schema.org/FreeReturn'
-       }
-     } : undefined
-   };
-
-  /* امتیاز و بازخورد */
-  try{
-    const { base, mine } = productReviews(p);
-    const all = base.concat(mine.map(r => ({ r: r.r })));
-    if(all.length){
-      const avg = all.reduce((s, x) => s + x.r, 0) / all.length;
-      ld.aggregateRating = {
-        '@type': 'AggregateRating',
-        ratingValue: avg.toFixed(1),
-        reviewCount: String(all.length),
-        bestRating: '5',
-        worstRating: '1'
-      };
-    }
-  }catch(e){}
-
-  /* حذف اسکیمای قبلی همین صفحه */
-  document.head.querySelectorAll('script[data-dyn-ld="1"]').forEach(s => s.remove());
-  const s = document.createElement('script');
-  s.type = 'application/ld+json';
-  s.setAttribute('data-dyn-ld', '1');
-  s.textContent = JSON.stringify(ld, (k, v) => v === undefined ? undefined : v, 2);
-  document.head.appendChild(s);
-
-  /* مسیر راهنما (Breadcrumb) برای نتایج غنی گوگل */
-  const crumb = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'خانه', item: BASE + 'index.html' },
-      { '@type': 'ListItem', position: 2, name: cat, item: BASE + 'products.html?cat=' + encodeURIComponent(p.cat) },
-      { '@type': 'ListItem', position: 3, name, item: url }
-    ]
-  };
-  const s2 = document.createElement('script');
-  s2.type = 'application/ld+json';
-  s2.setAttribute('data-dyn-ld', '1');
-  s2.textContent = JSON.stringify(crumb, null, 2);
-  document.head.appendChild(s2);
-}
-
 function initProduct(){
-  const id = qs.get('id');
+  const pageId = document.body.dataset.product;
+  const id = pageId || qs.get('id');
+  if(!pageId && catalogIds.has(id)){
+    location.replace(productUrl(id) + location.hash);
+    return;
+  }
   const p = PRODUCTS.find(x => x.id === id);
   const box = document.getElementById('pdBox');
   if(!p){
@@ -290,8 +140,6 @@ function initProduct(){
   }
   document.title = `${p.name} | Mr Organico`;
 
-  /* ─── سئوی داینامیک: توضیح متا + canonical + داده ساخت‌یافته محصول ─── */
-  injectProductSEO(p);
 
   /* GTM/GA4: مشاهده محصول */
   typeof moTrack === 'function' && moTrack('view_item', {
@@ -508,10 +356,10 @@ const CHEV_L = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 function featuredCard(p){
   return `
   <article class="c3d-card">
-    <a href="product.html?id=${p.id}">${productThumb(p)}</a>
+    <a href="${productUrl(p.id)}">${productThumb(p)}</a>
     <div class="c3d-body">
       <span class="p-cat">${CATEGORIES[p.cat].name}</span>
-      <a class="c3d-name" href="product.html?id=${p.id}">${p.name}</a>
+      <a class="c3d-name" href="${productUrl(p.id)}">${p.name}</a>
       <div class="c3d-foot">
         <span class="c3d-price">${PRICE_FMT(priceFor(p))}<span class="unit">تومان</span></span>
         <button class="add-btn" data-add="${p.id}" aria-label="افزودن به سبد">${I.plus}</button>
@@ -671,7 +519,7 @@ function buildMarquee(trackId, products){
   const track = document.getElementById(trackId);
   if(!track) return;
   const card = p => `
-    <a class="mq-card" href="product.html?id=${p.id}">
+    <a class="mq-card" href="${productUrl(p.id)}">
       <div class="mq-thumb">${productThumb(p)}</div>
       <div class="mq-body">
         <span class="mq-name">${p.name}</span>
@@ -704,7 +552,7 @@ function initCartPage(){
       <div class="cart-item">
         <div class="ci-thumb">${productThumb(p)}</div>
         <div style="flex:1">
-          <a href="product.html?id=${p.id}"><h4>${p.name}</h4></a>
+          <a href="${productUrl(p.id)}"><h4>${p.name}</h4></a>
           <div class="ci-meta">${CATEGORIES[p.cat].name}${ww ? ' — ' + W_LABEL[ww] : ''}${p.unit && !ww ? ' — واحد: ' + p.unit : ''}</div>
           <div class="ci-price">${PRICE_FMT(priceFor(p, ww) * qty)} تومان</div>
         </div>
@@ -718,14 +566,14 @@ function initCartPage(){
     }).join('');
 
     const sub = Cart.total();
-    const ship = sub >= 5000000 ? 0 : 80000;
+    const ship = shippingFor(sub);
     sums.innerHTML = `
       <div class="sum-row"><span>جمع کالاها</span><span>${PRICE_FMT(sub)} تومان</span></div>
       <div class="sum-row"><span>هزینه ارسال</span><span>${ship === 0 ? 'رایگان 🎉' : PRICE_FMT(ship) + ' تومان'}</span></div>
       ${ship > 0 ? `<div class="sum-row" style="font-size:.8rem;color:var(--leaf-2)"><span>${I.truck} با ${PRICE_FMT(5000000 - sub)} تومان خرید بیشتر، ارسال رایگان می‌شود</span></div>` : ''}
       <div class="sum-row total"><span>مبلغ قابل پرداخت</span><b>${PRICE_FMT(sub + ship)} تومان</b></div>
-      <button class="btn btn-gold btn-block" id="checkoutBtn" style="margin-top:14px">ثبت سفارش تلفنی / واتساپ</button>
-      <p style="font-size:.78rem;color:var(--ink-soft);text-align:center;margin-top:10px">پرداخت پس از تأیید سفارش توسط کارشناس ما انجام می‌شود</p>`;
+      <button class="btn btn-gold btn-block" id="checkoutBtn" style="margin-top:14px">ارسال سبد خرید در واتساپ</button>
+      <p style="font-size:.78rem;color:var(--ink-soft);text-align:center;margin-top:10px">پرداخت سفارش واتساپی پس از هماهنگی با فروشگاه انجام می‌شود</p>`;
 
     list.querySelectorAll('[data-inc]').forEach(b => b.onclick = () => { Cart.setQtyAt(+b.dataset.inc, Cart.read()[+b.dataset.inc].qty + 1); render(); });
     list.querySelectorAll('[data-dec]').forEach(b => b.onclick = () => { Cart.setQtyAt(+b.dataset.dec, Cart.read()[+b.dataset.dec].qty - 1); render(); });
@@ -753,59 +601,3 @@ function initCartPage(){
   }
   render();
 }
-
-/* ─── اسکیمای کامل Product (قیمت + موجودی) برای صفحه محصولات ─── */
-(function injectCatalogSchema(){
-  try{
-    const BASE = 'https://organico.cam/';
-    const sc = [...document.head.querySelectorAll('script[type="application/ld+json"]')]
-      .find(s => s.textContent.indexOf('"CollectionPage"') > -1);
-    if(!sc) return;
-    const data = JSON.parse(sc.textContent);
-    const items = PRODUCTS.map((p, i) => {
-      const url = BASE + 'product.html?id=' + p.id;
-      const catName = (CATEGORIES[p.cat] || {}).name || p.cat;
-      let offerPrice = 0, hasOffer = false;
-      if(p.stock !== false){
-        if(p.price){ offerPrice = p.price; hasOffer = true; }
-        else if(typeof hasWeights === 'function' && hasWeights(p) && typeof minWeightPrice === 'function'){
-          offerPrice = minWeightPrice(p); hasOffer = !!offerPrice;
-        } else if(typeof kiloOf === 'function' && kiloOf(p) && typeof priceFor === 'function'){
-          offerPrice = priceFor(p, 100); hasOffer = !!offerPrice;
-        }
-      }
-      const item = {
-        '@type': 'ListItem',
-        position: i + 1,
-        item: {
-          '@type': 'Product',
-          name: p.name,
-          url: url,
-          image: p.img ? BASE + p.img : BASE + 'images/og-image.jpg',
-          sku: p.id,
-          category: catName,
-          brand: { '@type': 'Brand', name: 'Mr Organico', alternateName: 'مستر ارگانیکو' },
-          audience: { '@type': 'PeopleAudience', suggestedMinimumAge: 18 },
-          offers: hasOffer ? {
-            '@type': 'Offer',
-            url: url,
-            priceCurrency: 'IRR',
-            price: String(offerPrice),
-            priceValidUntil: new Date(Date.now() + 30*86400000).toISOString().split('T')[0],
-            availability: 'https://schema.org/InStock',
-            itemCondition: 'https://schema.org/NewCondition',
-            seller: { '@type': 'Organization', name: 'Mr Organico', url: BASE }
-          } : undefined
-        }
-      };
-      return item;
-    });
-    data.mainEntity = {
-      '@type': 'ItemList',
-      name: 'فهرست کامل محصولات توتون ارگانیک و ادوات پیپ مستر ارگانیکو',
-      numberOfItems: PRODUCTS.length,
-      itemListElement: items
-    };
-    sc.textContent = JSON.stringify(data, (k, v) => v === undefined ? undefined : v);
-  }catch(e){ console.warn('MO catalogSchema:', e); }
-})();

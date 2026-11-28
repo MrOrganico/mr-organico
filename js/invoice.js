@@ -35,7 +35,7 @@ function invoiceView() {
     const text = ['پیش‌فاکتور مستر ارگانیکو — ' + id, 'تاریخ: ' + date, details].join('\n');
     const subject = encodeURIComponent('پیش‌فاکتور مستر ارگانیکو ' + id);
     const mail = 'mailto:' + STORE_EMAIL + '?subject=' + subject;
-    const fullMail = mail + '&body=' + encodeURIComponent(text);
+    const fullMail = mail + '&body=' + encodeURIComponent(text.replace(/\r\n?|\n/g, '\r\n'));
     const longMail = fullMail.length > 1900;
     byId('invoiceText').textContent = text;
     byId('invoiceHint').textContent = (longMail

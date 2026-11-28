@@ -42,4 +42,10 @@ test('static cart issues a reusable unpaid quote and a matching receipt email wi
   await submit();
   assert.match(byId('orderStatus').textContent, /موبایل معتبر/);
   assert.deepEqual(requests, ['GET']);
+
+  // A short invoice fits in the mailto body even after percent encoding.
+  const issueInvoice = vm.runInContext('invoiceView()', context);
+  issueInvoice('نام\nشهر\r\nنشانی\rتلفن', 'next');
+  const body = new URL(byId('emailInvoice').href).searchParams.get('body');
+  assert.equal(body, byId('invoiceText').textContent.replace(/\r\n?|\n/g, '\r\n'));
 });

@@ -186,6 +186,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   if (!document.body.dataset.article) {
     const id = new URLSearchParams(location.search).get('id');
     if (ARTICLES.some(a => a.id === id)) location.replace(articleUrl(id) + location.hash);
+    else document.querySelector('meta[name="robots"]').content = 'noindex, follow';
   }
 </script>
 </body>

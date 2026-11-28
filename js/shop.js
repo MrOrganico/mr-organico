@@ -138,7 +138,7 @@ function initProduct(){
     box.innerHTML = '<div class="empty-cart"><div class="big">🚫</div><p>محصول یافت نشد</p><a class="btn btn-gold" href="products.html">بازگشت به فروشگاه</a></div>';
     return;
   }
-  document.title = `${p.name} | Mr Organico`;
+  if (!pageId) document.title = `${p.name} | Mr Organico`;
 
 
   /* GTM/GA4: مشاهده محصول */
@@ -211,7 +211,6 @@ function initProduct(){
               ? `<a class="btn btn-gold" href="tel:${PHONE_INTL}">📞 تماس برای قیمت و سفارش</a>`
               : `<button class="btn btn-gold" id="pdAdd">افزودن به سبد</button>
                  <button class="btn btn-ghost" id="pdBuy">خرید سریع</button>`}
-          <a class="btn btn-green" href="${WA_LINK}?text=${encodeURIComponent('سلام، سفارش: ' + p.name)}" target="_blank">واتساپ</a>
           <a class="btn btn-ghost" href="tel:${PHONE_INTL}">مشاوره تلفنی</a>
         </div>
         <div class="pd-trust">
@@ -572,32 +571,11 @@ function initCartPage(){
       <div class="sum-row"><span>هزینه ارسال</span><span>${ship === 0 ? 'رایگان 🎉' : PRICE_FMT(ship) + ' تومان'}</span></div>
       ${ship > 0 ? `<div class="sum-row" style="font-size:.8rem;color:var(--leaf-2)"><span>${I.truck} با ${PRICE_FMT(5000000 - sub)} تومان خرید بیشتر، ارسال رایگان می‌شود</span></div>` : ''}
       <div class="sum-row total"><span>مبلغ قابل پرداخت</span><b>${PRICE_FMT(sub + ship)} تومان</b></div>
-      <button class="btn btn-gold btn-block" id="checkoutBtn" style="margin-top:14px">ارسال سبد خرید در واتساپ</button>
-      <p style="font-size:.78rem;color:var(--ink-soft);text-align:center;margin-top:10px">پرداخت سفارش واتساپی پس از هماهنگی با فروشگاه انجام می‌شود</p>`;
+      <button class="btn btn-gold btn-block" type="submit" form="customerForm" style="margin-top:14px">دریافت پیش‌فاکتور کارت‌به‌کارت</button>`;
 
     list.querySelectorAll('[data-inc]').forEach(b => b.onclick = () => { Cart.setQtyAt(+b.dataset.inc, Cart.read()[+b.dataset.inc].qty + 1); render(); });
     list.querySelectorAll('[data-dec]').forEach(b => b.onclick = () => { Cart.setQtyAt(+b.dataset.dec, Cart.read()[+b.dataset.dec].qty - 1); render(); });
     list.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { Cart.removeAt(+b.dataset.rm); toast('ردیف حذف شد'); render(); });
-
-    document.getElementById('checkoutBtn').onclick = () => {
-      const name = document.getElementById('coName').value.trim();
-      const phone = document.getElementById('coPhone').value.trim();
-      const city = document.getElementById('coCity').value.trim();
-      const addr = document.getElementById('coAddr').value.trim();
-      if(!name || !phone || !city){ toast('نام، شماره تماس و شهر را کامل کنید'); return; }
-      let text = `🌿 سفارش جدید — Mr Organico\n👤 ${name}\n📱 ${phone}\n🏙️ ${city}\n${addr ? '📍 ' + addr + '\n' : ''}\n`;
-      Cart.read().forEach(({ id, qty, w }) => {
-        const p = PRODUCTS.find(x => x.id === id);
-        const ww = w || (p.kiloPrice ? 100 : null);
-        text += `• ${p.name}${ww ? ' (' + W_LABEL[ww] + ')' : ''} × ${qty.toLocaleString('fa-IR')} = ${PRICE_FMT(priceFor(p, ww) * qty)} تومان\n`;
-      });
-      text += `\n💰 جمع: ${PRICE_FMT(sub)} تومان\n🚚 ارسال: ${ship === 0 ? 'رایگان' : PRICE_FMT(ship) + ' تومان'}\n🧾 کل: ${PRICE_FMT(sub + ship)} تومان`;
-      window.open(`${WA_LINK}?text=${encodeURIComponent(text)}`, '_blank');
-      typeof moTrack === 'function' && moTrack('begin_checkout', {
-        value: sub + ship, currency: 'IRT', items_count: Cart.read().length
-      });
-      toast('سفارش شما در واتساپ آماده ارسال شد');
-    };
   }
   render();
 }

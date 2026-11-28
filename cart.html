@@ -80,18 +80,32 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
       <div class="cart-box">
         <h4 style="margin-bottom:18px">📋 اطلاعات سفارش</h4>
-        <div class="field"><label>نام و نام خانوادگی *</label><input id="coName" placeholder="مثلاً مهرشاد آزادی"></div>
-        <div class="field"><label>شماره تماس *</label><input id="coPhone" placeholder="09xxxxxxxxx" inputmode="tel"></div>
-        <div class="field"><label>شهر *</label><input id="coCity" placeholder="مثلاً تهران"></div>
-        <div class="field"><label>آدرس دقیق (اختیاری)</label><textarea id="coAddr" placeholder="خیابان، کوچه، پلاک..."></textarea></div>
+        <form id="customerForm">
+        <div class="field"><label for="coName">نام و نام خانوادگی *</label><input required maxlength="100" autocomplete="name" id="coName" placeholder="مثلاً مهرشاد آزادی"></div>
+        <div class="field"><label for="coPhone">شماره موبایل *</label><input required maxlength="20" autocomplete="tel" type="tel" dir="ltr" id="coPhone" placeholder="09xxxxxxxxx" inputmode="tel"></div>
+        <div class="field"><label for="coCity">شهر *</label><input required maxlength="100" autocomplete="address-level2" id="coCity" placeholder="مثلاً تهران"></div>
+        <div class="field"><label for="coAddr">آدرس دقیق (اختیاری)</label><textarea maxlength="600" autocomplete="street-address" id="coAddr" placeholder="خیابان، کوچه، پلاک..."></textarea></div>
+        </form>
         <div id="cartSums"></div>
         <div id="orderCheckout" hidden>
           <button class="btn btn-gold btn-block" type="button" id="placeOrder"></button>
         </div>
         <p id="orderStatus" role="status" aria-live="polite"></p>
         <p style="font-size:.78rem;color:var(--ink-soft);margin-top:14px;line-height:1.9">
-          در سفارش واتساپی، پیام آماده‌شده را برای فروشگاه بفرستید تا کارشناس با شما تماس بگیرد.
+          پیش‌فاکتور را برای فروشگاه بفرستید. پس از تأیید موجودی و مبلغ، شماره کارت را از فروشگاه بگیرید. برای تأیید پرداخت، تصویر رسید را با شماره پیش‌فاکتور ایمیل کنید.
         </p>
+        <section id="invoicePanel" hidden aria-labelledby="invoiceHeading">
+          <h3 id="invoiceHeading" tabindex="-1">پیش‌فاکتور شما</h3>
+          <pre id="invoiceText" class="invoice-text" dir="rtl"></pre>
+          <p id="invoiceHint"></p>
+          <div class="invoice-actions">
+            <a id="emailInvoice" class="btn btn-gold">ایمیل پیش‌فاکتور به فروشگاه</a>
+            <button type="button" class="btn btn-ghost" id="copyInvoice">کپی متن</button>
+            <button type="button" class="btn btn-ghost" id="saveInvoice">ذخیره فاکتور متنی</button>
+            <a id="emailReceipt" class="btn btn-ghost">ایمیل رسید کارت‌به‌کارت</a>
+          </div>
+          <p>برای ارسال رسید، تصویر آن را در ایمیل پیوست کنید و دکمهٔ ارسال را بزنید.</p>
+        </section>
         <a class="btn btn-ghost btn-block" style="margin-top:12px" href="tel:+989109204131">📞 سفارش تلفنی: 09109204131</a>
       </div>
     </div>
@@ -105,6 +119,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <script src="js/articles.js"></script>
 <script src="js/app.js"></script>
 <script src="js/shop.js"></script>
+<script src="js/invoice.js"></script>
 <script src="js/checkout.js"></script>
 <script>
   renderHeader('cart.html');

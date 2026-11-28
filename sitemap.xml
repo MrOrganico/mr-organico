@@ -81,89 +81,22 @@
     <priority>0.4</priority>
   </url>
 
-  <url>
-    <loc>https://organico.cam/article.html?id=structuring-tobacco</loc>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://organico.cam/article.html?id=additive-free-tobacco</loc>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://organico.cam/article.html?id=tobacco-curing-fermentation</loc>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://organico.cam/article.html?id=nicotine-levels-guide</loc>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://organico.cam/article.html?id=hand-rolling-guide</loc>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://organico.cam/article.html?id=organic-tobacco-health</loc>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://organico.cam/article.html?id=organic-vs-chemical</loc>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://organico.cam/article.html?id=pipe-guide</loc>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://organico.cam/article.html?id=storage-tips</loc>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://organico.cam/article.html?id=virginia-vs-burley</loc>
-    <lastmod>2026-11-19</lastmod>
-  </url>
-  <url>
-    <loc>https://organico.cam/article.html?id=oshnaviyeh-iranian-tobacco</loc>
-    <lastmod>2026-11-19</lastmod>
-  </url>
-  <url>
-    <loc>https://organico.cam/article.html?id=bulk-tobacco-buying-guide</loc>
-    <lastmod>2026-11-19</lastmod>
-  </url>
-  <url>
-    <loc>https://organico.cam/article.html?id=tubes-vs-hand-rolling</loc>
-    <lastmod>2026-11-19</lastmod>
-  </url>
-  <url>
-    <loc>https://organico.cam/article.html?id=cigarette-holder-guide</loc>
-    <lastmod>2026-11-19</lastmod>
-  </url>
+  <!-- article-urls -->
+  <url><loc>https://organico.cam/article-organic-vs-chemical.html</loc></url>
+  <url><loc>https://organico.cam/article-pipe-guide.html</loc></url>
+  <url><loc>https://organico.cam/article-storage-tips.html</loc></url>
+  <url><loc>https://organico.cam/article-structuring-tobacco.html</loc></url>
+  <url><loc>https://organico.cam/article-additive-free-tobacco.html</loc></url>
+  <url><loc>https://organico.cam/article-tobacco-curing-fermentation.html</loc></url>
+  <url><loc>https://organico.cam/article-nicotine-levels-guide.html</loc></url>
+  <url><loc>https://organico.cam/article-hand-rolling-guide.html</loc></url>
+  <url><loc>https://organico.cam/article-organic-tobacco-health.html</loc></url>
+  <url><loc>https://organico.cam/article-virginia-vs-burley.html</loc></url>
+  <url><loc>https://organico.cam/article-oshnaviyeh-iranian-tobacco.html</loc></url>
+  <url><loc>https://organico.cam/article-bulk-tobacco-buying-guide.html</loc></url>
+  <url><loc>https://organico.cam/article-tubes-vs-hand-rolling.html</loc></url>
+  <url><loc>https://organico.cam/article-cigarette-holder-guide.html</loc></url>
+  <!-- /article-urls -->
   <!-- product-urls -->
   <url><loc>https://organico.cam/product-t01.html</loc></url>
   <url><loc>https://organico.cam/product-t02.html</loc></url>

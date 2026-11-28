@@ -1,13 +1,10 @@
 // Run from the repository root after editing the catalog or the product template.
 const fs = require('node:fs');
-const { PRODUCTS, CATEGORIES, W_LABEL, hasWeights, priceFor, productUrl } = require('../js/products.js');
+const { PRODUCTS, CATEGORIES, W_OPTIONS, W_LABEL, hasWeights, priceFor, productUrl } = require('../js/products.js');
 
 const site = 'https://organico.cam/';
 const template = fs.readFileSync('product.html', 'utf8');
-const escape = text => String(text).replace(/[&<>"']/g, c => ({
-  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-})[c]);
-const json = value => JSON.stringify(value, null, 2).replace(/</g, '\\u003c');
+const { renderHead, escape, json } = require('./page-head.cjs');
 const links = [];
 const sitemap = [];
 const entries = [];
@@ -17,7 +14,7 @@ for (const product of PRODUCTS) {
   if (!img.startsWith('assets/images/') || !fs.existsSync(img)) throw Error('Missing local image for ' + id);
   const page = productUrl(id);
   const url = site + page;
-  const title = name + ' | Mr Organico';
+  const title = (product.searchTitle || name) + ' | Mr Organico';
   const price = priceFor(product, 100);
   const unit = hasWeights(product) ? W_LABEL[100] : product.unit;
   const availability = product.stock === false ? 'OutOfStock' : 'InStock';
@@ -40,16 +37,13 @@ for (const product of PRODUCTS) {
     'og:image': site + img, 'og:image:alt': name, 'twitter:title': title,
     'twitter:description': desc, 'twitter:image': site + img, robots: 'index, follow, max-image-preview:large'
   };
+  const weights = hasWeights(product) && product.stock !== false ? '<dl>' + W_OPTIONS.map(g =>
+    `<dt>${W_LABEL[g]}</dt><dd>${priceFor(product, g).toLocaleString('fa-IR')} تومان</dd>`).join('') + '</dl>' : '';
   const summary = `<div id="pdBox"><a href="products.html">فروشگاه</a>
     <h1>${escape(name)}</h1><img src="${escape(img)}" alt="${escape(name)}" width="320">
-    <p>${escape(desc)}</p><p>${escape(label)}</p></div>`;
-  const html = template
+    <p>${escape(desc)}</p><p>${escape(label)}</p>${weights}</div>`;
+  const html = renderHead(template, site + 'product.html', url, title, meta)
     .replace('<body>', `<body data-product="${id}">`)
-    .replace(/<title>.*?<\/title>/, () => `<title>${escape(title)}</title>`)
-    .replaceAll(site + 'product.html', url)
-    .replace(/<meta property="og:image:(?:width|height)"[^>]*>\n/g, '')
-    .replace(/<meta (name|property)="([^"]+)" content="[^"]*">/g,
-      (tag, attr, key) => Object.hasOwn(meta, key) ? `<meta ${attr}="${key}" content="${escape(meta[key])}">` : tag)
     .replace('</head>', () => `<script type="application/ld+json">${json(schema)}</script>
 <script type="application/ld+json">${json(breadcrumbs)}</script>\n</head>`)
     .replace('<div id="pdBox"></div>', () => summary);

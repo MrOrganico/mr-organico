@@ -3,23 +3,29 @@ async function initCheckout() {
   const section = document.getElementById('orderCheckout');
   const button = document.getElementById('placeOrder');
   const status = document.getElementById('orderStatus');
-  let config;
-  try {
-    const response = await fetch('api/orders', { cache: 'no-store' });
-    if (!response.ok) return;
-    config = await response.json();
-    if (!config.available) return;
-  } catch { return; } // The static GitHub Pages store supports WhatsApp and phone orders.
-  button.textContent = config.online ? 'ثبت سفارش و پرداخت آنلاین' : 'ثبت سفارش برای هماهنگی پرداخت';
-  function showCheckout() { section.hidden = Cart.read().length === 0; }
-  showCheckout();
+  const form = document.getElementById('customerForm');
+  const issueInvoice = invoiceView();
+  let config = { available: false, online: false };
+  let busy = false;
+  button.textContent = 'ثبت سفارش و پرداخت آنلاین';
+  function showCheckout() { section.hidden = !config.online || !Cart.read().length; }
   window.addEventListener('cartupdated', showCheckout);
   window.addEventListener('storage', event => {
     if (event.key === 'mo_cart') { initCartPage(); showCheckout(); }
   });
-  button.onclick = async () => {
+  const ready = fetch('api/orders', { cache: 'no-store', signal: globalThis.AbortSignal?.timeout?.(4000) })
+    .then(async response => { if (response.ok) config = await response.json(); })
+    .catch(() => {}) // A static deployment still issues local invoices.
+    .finally(showCheckout);
+  form.onsubmit = event => { event.preventDefault(); return submit('manual'); };
+  button.onclick = () => submit('online');
+  async function submit(method) {
+    if (busy || !form.reportValidity()) return;
+    busy = true;
+    const manualButton = document.querySelector('[type="submit"][form="customerForm"]');
+    if (manualButton) manualButton.disabled = true;
     button.disabled = true;
-    status.textContent = 'در حال ثبت سفارش…';
+    status.textContent = 'در حال آماده‌سازی سفارش…';
     try {
       const { generation, items } = Cart.snapshot();
       if (!items.length) { initCartPage(); showCheckout(); return; }
@@ -28,8 +34,24 @@ async function initCheckout() {
       for (const [key, id] of Object.entries({ name: 'coName', phone: 'coPhone', city: 'coCity', address: 'coAddr' })) {
         customer[key] = document.getElementById(id).value.trim();
       }
-      const payload = { items, customer, expectedTotal: subtotal + shippingFor(subtotal),
-        method: config.online ? 'online' : 'manual' };
+      customer.phone = customer.phone.replace(/[۰-۹]/g, c => '۰۱۲۳۴۵۶۷۸۹'.indexOf(c))
+        .replace(/[٠-٩]/g, c => '٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/^\+98/, '0');
+      if (!customer.name || !customer.city || !/^09\d{9}$/.test(customer.phone)) {
+        status.textContent = 'نام، شهر و شماره موبایل معتبر وارد کنید.';
+        return;
+      }
+      let details;
+      if (method === 'manual') {
+        try { details = invoiceDetails(customer, items); }
+        catch (err) { status.textContent = err.message; return; }
+      }
+      await ready;
+      if (method === 'manual' && !config.available) {
+        issueInvoice(details, generation);
+        status.textContent = 'پیش‌فاکتور آماده است. برای هماهنگی، آن را برای فروشگاه بفرستید.';
+        return;
+      }
+      const payload = { items, customer, expectedTotal: subtotal + shippingFor(subtotal), method };
       // Persist only a digest and a random key, so retrying a lost response is safe.
       const bytes = new TextEncoder().encode(JSON.stringify(payload));
       const digest = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))).join('.');
@@ -54,6 +76,7 @@ async function initCheckout() {
         location.assign(result.paymentUrl);
         return;
       }
+      if (method === 'manual') issueInvoice(details, generation, result.orderId);
       const current = Cart.snapshot();
       if (current.generation === generation && JSON.stringify(current.items) === JSON.stringify(items)) Cart.clear();
       if (localStorage.getItem(pendingSlot) === key) localStorage.removeItem(pendingSlot);
@@ -63,6 +86,10 @@ async function initCheckout() {
         ' کد پیگیری: ' + result.orderId;
     } catch {
       status.textContent = 'نتیجه ثبت سفارش دریافت نشد. با همین سبد و مشخصات دوباره تلاش کنید.';
-    } finally { button.disabled = false; }
-  };
+    } finally {
+      busy = false;
+      button.disabled = false;
+      if (manualButton) manualButton.disabled = false;
+    }
+  }
 }

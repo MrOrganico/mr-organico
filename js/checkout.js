@@ -14,13 +14,16 @@ async function initCheckout() {
   function showCheckout() { section.hidden = Cart.read().length === 0; }
   showCheckout();
   window.addEventListener('cartupdated', showCheckout);
+  window.addEventListener('storage', event => {
+    if (event.key === 'mo_cart') { initCartPage(); showCheckout(); }
+  });
   button.onclick = async () => {
     button.disabled = true;
     status.textContent = 'در حال ثبت سفارش…';
     try {
-      const generation = Cart.generation();
-      const items = Cart.read();
-      const subtotal = Cart.total();
+      const { generation, items } = Cart.snapshot();
+      if (!items.length) { initCartPage(); showCheckout(); return; }
+      const subtotal = Cart.total(items);
       const customer = {};
       for (const [key, id] of Object.entries({ name: 'coName', phone: 'coPhone', city: 'coCity', address: 'coAddr' })) {
         customer[key] = document.getElementById(id).value.trim();
@@ -51,7 +54,8 @@ async function initCheckout() {
         location.assign(result.paymentUrl);
         return;
       }
-      if (Cart.generation() === generation && JSON.stringify(Cart.read()) === JSON.stringify(items)) Cart.clear();
+      const current = Cart.snapshot();
+      if (current.generation === generation && JSON.stringify(current.items) === JSON.stringify(items)) Cart.clear();
       if (localStorage.getItem(pendingSlot) === key) localStorage.removeItem(pendingSlot);
       localStorage.removeItem('mo_payment_cart:' + result.orderId);
       initCartPage();

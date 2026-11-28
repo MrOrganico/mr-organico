@@ -29,25 +29,30 @@ async function initCheckout() {
       // Persist only a digest and a random key, so retrying a lost response is safe.
       const bytes = new TextEncoder().encode(JSON.stringify(payload));
       const digest = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))).join('.');
-      let pending = JSON.parse(localStorage.getItem('mo_pending_order') || 'null');
-      if (pending?.digest !== digest) {
-        pending = { digest, key: crypto.randomUUID() };
-        localStorage.setItem('mo_pending_order', JSON.stringify(pending));
+      const pendingSlot = 'mo_pending_order:' + digest;
+      function getKey() {
+        const existing = localStorage.getItem(pendingSlot);
+        if (existing) return existing;
+        const key = crypto.randomUUID();
+        localStorage.setItem(pendingSlot, key);
+        return key;
       }
+      const key = navigator.locks ? await navigator.locks.request(pendingSlot, getKey) : getKey();
       const response = await fetch('api/orders', { method: 'POST',
-        headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...payload, key: pending.key }) });
+        headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...payload, key }) });
       const result = await response.json();
       if (!response.ok) {
         status.textContent = (result.error || 'ثبت سفارش ممکن نشد.') + (result.orderId ? ' کد پیگیری: ' + result.orderId : '');
         return;
       }
       if (result.paymentUrl) {
-        localStorage.setItem('mo_payment_cart', JSON.stringify({ id: result.orderId, items }));
+        localStorage.setItem('mo_payment_cart:' + result.orderId, JSON.stringify({ pendingSlot, key, items }));
         location.assign(result.paymentUrl);
         return;
       }
       if (JSON.stringify(Cart.read()) === JSON.stringify(items)) Cart.clear();
-      localStorage.removeItem('mo_pending_order');
+      if (localStorage.getItem(pendingSlot) === key) localStorage.removeItem(pendingSlot);
+      localStorage.removeItem('mo_payment_cart:' + result.orderId);
       initCartPage();
       status.textContent = (result.paid ? 'پرداخت تأیید شد.' : 'سفارش ثبت شد. برای هماهنگی پرداخت با شما تماس می‌گیریم.') +
         ' کد پیگیری: ' + result.orderId;

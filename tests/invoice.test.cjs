@@ -25,7 +25,7 @@ test('static cart issues a reusable unpaid quote and a matching receipt email wi
   const submit = () => byId('customerForm').onsubmit({ preventDefault() {} });
   await submit();
   const first = JSON.parse(storage.get('mo_last_invoice'));
-  assert.match(first.id, /^MO-[0-9a-f-]+$/);
+  assert.match(first.id, /^MO-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}$/);
   assert.ok(first.details.includes('09000000000'));
   assert.ok(first.details.includes('۱٬۳۳۰٬۰۰۰ تومان'));
   assert.ok(first.details.includes('۲۰۰ گرم'));

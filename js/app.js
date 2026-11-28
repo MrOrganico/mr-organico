@@ -68,10 +68,10 @@ const Cart = {
     if(!p) return;
     if(!priceFor(p, w)){ toast('برای قیمت و سفارش این محصول با ما تماس بگیرید 📞 ' + PHONE); return; }
     if(p.stock === false){ toast('این محصول فعلاً ناموجود است'); return; }
-    const wk = w || (p.kiloPrice ? 100 : null);
+    const wk = w || (hasWeights(p) ? 100 : null);
     const items = Cart.read();
-    const row = items.find(x => x.id === id && (x.w || null) === (wk || null));
-    if(row) row.qty += qty; else items.push({ id, qty, w: wk });
+    const row = items.find(x => x.id === id && (x.w || (hasWeights(p) ? 100 : null)) === wk);
+    if(row) row.qty = Math.min(99, row.qty + qty); else items.push({ id, qty, w: wk });
     Cart.write(items);
     toast(`«${p.name}»${wk ? ' — ' + W_LABEL[wk] : ''} به سبد اضافه شد ✅`);
   },

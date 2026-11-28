@@ -40,20 +40,22 @@ function normalizeOrder(data) {
   return { customer, items, expectedTotal: data.expectedTotal, method: data.method };
 }
 function quote(order) {
-  const seen = new Set();
+  const variants = new Map();
   let subtotal = 0;
-  const lines = order.items.map(({ id, qty, w }) => {
+  for (const { id, qty, w } of order.items) {
     const p = PRODUCTS.find(product => product.id === id);
     if (!p || p.stock === false) fail(409, 'یکی از کالاها موجود نیست.');
     const weight = hasWeights(p) ? w ?? 100 : null;
     const variant = id + '/' + weight;
-    if ((!hasWeights(p) && w !== null) || seen.has(variant)) fail(400, 'ردیف سبد خرید نامعتبر است.');
-    seen.add(variant);
+    if (!hasWeights(p) && w !== null) fail(400, 'ردیف سبد خرید نامعتبر است.');
     const unitPrice = priceFor(p, weight);
     if (!Number.isSafeInteger(unitPrice) || unitPrice <= 0) fail(409, 'قیمت یکی از کالاها نیاز به استعلام دارد.');
     subtotal += unitPrice * qty;
-    return { id, name: p.name, qty, w: weight, unitPrice };
-  });
+    const quantity = (variants.get(variant)?.qty || 0) + qty;
+    if (quantity > 99) fail(400, 'حداکثر تعداد هر کالا ۹۹ عدد است.');
+    variants.set(variant, { id, name: p.name, qty: quantity, w: weight, unitPrice });
+  }
+  const lines = [...variants.values()];
   const shipping = shippingFor(subtotal);
   const total = subtotal + shipping;
   if (total !== order.expectedTotal) fail(409, 'مبلغ سفارش تغییر کرده است. صفحه را تازه کنید و سبد خرید را بررسی کنید.');

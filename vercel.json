@@ -1,6 +1,14 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/article.html",
+      "has": [{ "type": "query", "key": "id", "value": "(?<slug>[a-z0-9-]+)" }],
+      "destination": "/article-:slug.html",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/images/:path*",

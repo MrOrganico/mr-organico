@@ -14,3 +14,6 @@ CREATE TABLE IF NOT EXISTS store_orders (
   shipped_at timestamptz
 );
 CREATE INDEX IF NOT EXISTS store_orders_recent ON store_orders (created_at DESC, id DESC);
+
+ALTER TABLE store_orders ADD COLUMN IF NOT EXISTS checkout_bucket text;
+CREATE INDEX IF NOT EXISTS store_orders_bucket ON store_orders (checkout_bucket);

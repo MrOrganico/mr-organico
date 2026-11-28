@@ -73,7 +73,7 @@ async function transaction(fn) {
     throw err;
   } finally { client.release(); }
 }
-async function saveOrder(data) {
+async function saveOrder(data, clientAddress) {
   const order = normalizeOrder(data);
   const fingerprint = createHash('sha256').update(JSON.stringify(order)).digest('hex');
   return transaction(async client => {
@@ -85,10 +85,16 @@ async function saveOrder(data) {
     }
     if (order.method === 'online' && !onlineEnabled()) fail(503, 'درگاه پرداخت در دسترس نیست.');
     const { lines, shipping, total } = quote(order);
+    // Ten new orders per source in a ten-minute window. Idempotent retries consume no quota.
+    const window = Math.floor(Date.now() / 600000);
+    const bucket = createHash('sha256').update(window + '/' + clientAddress).digest('hex');
+    await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1, 1))', [bucket]);
+    const count = await client.query('SELECT count(*) FROM store_orders WHERE checkout_bucket=$1', [bucket]);
+    if (Number(count.rows[0].count) >= 10) fail(429, 'سفارش‌های زیادی ثبت شده است. چند دقیقه دیگر تلاش کنید.');
     return (await client.query(`INSERT INTO store_orders
-      (id, checkout_key, fingerprint, customer, items, shipping, total, payment_method)
-      VALUES ($1,$2,$3,$4,$5,$6,$7,$8) RETURNING *`,
-      [randomUUID(), data.key, fingerprint, order.customer, JSON.stringify(lines), shipping, total, order.method])).rows[0];
+      (id, checkout_key, fingerprint, customer, items, shipping, total, payment_method, checkout_bucket)
+      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) RETURNING *`,
+      [randomUUID(), data.key, fingerprint, order.customer, JSON.stringify(lines), shipping, total, order.method, bucket])).rows[0];
   });
 }
 function apiError(res, err) {

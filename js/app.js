@@ -61,23 +61,16 @@ function productThumb(p){
 
 /* ---------- سبد خرید ---------- */
 const Cart = {
-  snapshot(){
-    try {
+  read(){
+    try{
       const stored = JSON.parse(localStorage.getItem('mo_cart') || '[]');
-      if (Array.isArray(stored)) return { generation: 'initial', items: stored };
-      if (stored && typeof stored.generation === 'string' && Array.isArray(stored.items)) return stored;
-    } catch { /* An invalid local cart starts empty. */ }
-    return { generation: 'initial', items: [] };
+      if(Array.isArray(stored)) return stored;
+      /* سازگاری با قالب قدیمی {generation, items} در حافظه مرورگر */
+      if(stored && Array.isArray(stored.items)) return stored.items;
+    }catch{ /* مقدار خراب، سبد را خالی برمی‌گرداند */ }
+    return [];
   },
-  read(){ return Cart.snapshot().items; },
-  write(items){
-    const previous = Cart.snapshot();
-    const generation = !items.length && previous.items.length
-      ? crypto.getRandomValues(new Uint32Array(4)).join('-') : previous.generation;
-    localStorage.setItem('mo_cart', JSON.stringify({ generation, items }));
-    Cart.badge();
-    window.dispatchEvent(new Event('cartupdated'));
-  },
+  write(items){ localStorage.setItem('mo_cart', JSON.stringify(items)); Cart.badge(); },
   add(id, qty = 1, w = null){
     const p = PRODUCTS.find(x => x.id === id);
     if(!p) return;

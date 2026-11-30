@@ -3,6 +3,17 @@
   "outputDirectory": "dist",
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.organico.cam"
+        }
+      ],
+      "destination": "https://organico.cam/:path*",
+      "permanent": true
+    },
+    {
       "source": "/article.html",
       "has": [{ "type": "query", "key": "id", "value": "(?<slug>[a-z0-9-]+)" }],
       "destination": "/article-:slug.html",

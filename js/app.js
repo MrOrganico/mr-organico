@@ -147,7 +147,7 @@ const WA_LINK = `https://wa.me/${PHONE_INTL.replace('+','')}`;
 
 function renderHeader(active){
   const links = [
-    ['index.html', 'خانه'],
+    ['/', 'خانه'],
     ['products.html', 'محصولات'],
     ['blog.html', 'مجله'],
     ['about.html', 'درباره ما'],
@@ -158,7 +158,7 @@ function renderHeader(active){
     <div class="topbar">🌿 ارسال رایگان برای سفارش‌های بالای <b>۵ میلیون تومان</b> — مشاوره تخصصی: <b>${PHONE}</b></div>
     <header class="site">
       <div class="container nav">
-        <a class="logo" href="index.html">
+        <a class="logo" href="/">
           <span class="logo-mark orb-mark">
             <img src="assets/images/logo-512.webp" alt="آرم دایره‌ای Mr Organico">
           </span>
@@ -202,7 +202,7 @@ function renderFooter(){
       <div class="container">
         <div class="footer-grid">
           <div class="footer-about">
-            <a class="logo" href="index.html">
+            <a class="logo" href="/">
               <span class="logo-mark orb-mark"><img src="assets/images/logo-512.webp" alt="آرم دایره‌ای Mr Organico"></span>
               <span class="logo-text"><strong>Mr Organico</strong><span>ارگانیک • اصیل • خالص</span></span>
             </a>
@@ -215,7 +215,7 @@ function renderFooter(){
           <div>
             <h4>دسترسی سریع</h4>
             <ul>
-              <li><a href="index.html">صفحه اصلی</a></li>
+              <li><a href="/">صفحه اصلی</a></li>
               <li><a href="products.html">محصولات</a></li>
               <li><a href="blog.html">مجله تخصصی</a></li>
               <li><a href="about.html">درباره ما</a></li>
@@ -290,7 +290,7 @@ function renderFooter(){
         clearTimeout(timer);
         if(hits >= CLICKS){ hits = 0; go(); return; }
         timer = setTimeout(() => {
-          if(hits === 1 && anchor) location.href = anchor.getAttribute('href') || 'index.html';
+          if(hits === 1 && anchor) location.href = anchor.getAttribute('href') || '/';
           hits = 0;
         }, WINDOW_MS);
       });

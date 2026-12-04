@@ -54,13 +54,6 @@
   </url>
 
   <url>
-    <loc>https://organico.cam/cart.html</loc>
-    <lastmod>2026-11-19</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-
-  <url>
     <loc>https://organico.cam/privacy.html</loc>
     <lastmod>2026-11-19</lastmod>
     <changefreq>yearly</changefreq>

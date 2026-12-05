@@ -34,9 +34,8 @@
 <meta name="twitter:title" content="مستر ارگانیکو | مرجع تخصصی خرید توتون ارگانیک و برگ طبیعی بدون افزودنی">
 <meta name="twitter:description" content="خرید آنلاین توتون ارگانیک سیگار و پیپ، برگ طبیعی دست‌چین، بدون هیچ‌گونه مواد شیمیایی و افزودنی. ارسال سریع به سراسر کشور با ضمانت اصالت در مستر ارگانیکو.">
 <meta name="twitter:image" content="https://organico.cam/assets/images/og-image.jpg">
-<!-- Preload فونت‌های اصلی (کاهش Render-blocking و شکستن زنجیره وابستگی فونت) -->
-<link rel="preload" href="fonts/estedad-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/estedad-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Preload فونت اصلی (کاهش Render-blocking و شکستن زنجیره وابستگی فونت) -->
+<link rel="preload" href="fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/fonts.css">
 
 <link rel="stylesheet" href="css/styles.css">
@@ -424,11 +423,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   initReveal();
 </script>
 
-<!-- تصاویر شناور محصولات + ذرات نوری (ذرات Canvas فقط دسکتاپ) -->
+<!-- تصاویر شناور محصولات + ذرات نوری (فقط دسکتاپ؛ روی موبایل برای عملکرد بهتر غیرفعال‌اند) -->
 <script>
 (function(){
-  /* بهینه‌سازی موبایل: فقط ذرات گرافیکی Canvas غیرفعال‌اند (کتابخانه‌شان در موبایل لود نمی‌شود)؛
-     تصاویر شناور محصولات در همه دستگاه‌ها فعال هستند */
+  /* بهینه‌سازی موبایل: ذرات گرافیکی Canvas و تصاویر شناور محصولات روی موبایل غیرفعال هستند */
+  if (matchMedia('(max-width: 768px)').matches) return;
+
   async function initTsParticles(){
     if(typeof tsParticles === 'undefined') return;
     const container = document.getElementById('tsparticles');

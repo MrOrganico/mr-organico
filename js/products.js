@@ -122,7 +122,7 @@ const PARTICLE_GROUPS = {
   ]},
   group3: { name: 'توتون ترکیه و شرقی', imgs: [
     'assets/images/t14.webp', 'assets/images/hero-tobacco.webp', 'assets/images/leaf-cigars.webp',
-    'assets/images/leaf-hanging.jpg', 'assets/images/tobacco-pile.jpg', 'assets/images/cartel-big.jpg', 'assets/images/cut-tobacco.jpg'
+    'assets/images/leaf-hanging.webp', 'assets/images/tobacco-pile.webp', 'assets/images/cartel-big.webp', 'assets/images/cut-tobacco.webp'
   ]},
   group4: { name: 'پوکه و فیلتر', imgs: [
     'assets/images/p01.webp', 'assets/images/p02.webp', 'assets/images/p04.webp',

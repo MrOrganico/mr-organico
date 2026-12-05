@@ -38,8 +38,15 @@
 
 <link rel="stylesheet" href="css/styles.css">
 
-<!-- tsParticles — کتابخانه ذرات تعاملی -->
-<script defer src="js/tsparticles.bundle.min.js"></script>
+<!-- tsParticles — کتابخانه ذرات تعاملی (فقط دسکتاپ؛ روی موبایل برای سرعت بهتر لود غیرفعال است) -->
+<script>
+  if (!matchMedia('(max-width: 768px)').matches) {
+    var moParticlesScript = document.createElement('script');
+    moParticlesScript.src = 'js/tsparticles.bundle.min.js';
+    moParticlesScript.defer = true;
+    document.head.appendChild(moParticlesScript);
+  }
+</script>
 
 <!-- ═══════ داده ساخت‌یافته: سازمان + سایت ═══════ -->
 <script type="application/ld+json">
@@ -184,7 +191,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <!-- هسته لوگو -->
         <div class="orb-logo">
           <span class="orb-frame">
-            <img src="assets/images/logo-512.webp" alt="لوگوی دایره‌ای Mr Organico — توتون ارگانیک و برگ طبیعی بدون افزودنی">
+            <img src="assets/images/logo-512.webp" alt="لوگوی دایره‌ای Mr Organico — توتون ارگانیک و برگ طبیعی بدون افزودنی" fetchpriority="high" decoding="async">
           </span>
         </div>
 
@@ -413,11 +420,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   initReveal();
 </script>
-<script src="js/particles.js"></script>
 
-<!-- ذرات نوری + تصاویر شناور محصولات -->
+<!-- ذرات نوری + تصاویر شناور محصولات (فقط دسکتاپ؛ روی موبایل برای بهبود عملکرد غیرفعال است) -->
 <script>
 (function(){
+  /* بهینه‌سازی موبایل: ذرات گرافیکی و تصاویر شناور فقط در دسکتاپ فعال می‌شوند
+     تا پردازنده گوشی درگیر انیمیشن نشود و پهنای باند هدر نرود */
+  if (matchMedia('(max-width: 768px)').matches) return;
+
   async function initTsParticles(){
     if(typeof tsParticles === 'undefined') return;
     const container = document.getElementById('tsparticles');

@@ -1,0 +1,156 @@
+/* Mr.OrgaNico — مشاور ذائقه و استودیو بلند؛ هماهنگ با تم اصلی سایت */
+
+/* ---------- مشاور انتخاب ذائقه: مودال و نسخه داخل صفحه ---------- */
+.taste-advisor-page-section{ scroll-margin-top:90px; background:var(--bg); }
+.taste-advisor-modal{
+  position:fixed; inset:0; z-index:180; display:grid; place-items:center; padding:22px;
+  opacity:0; visibility:hidden; pointer-events:none; transition:opacity .28s ease,visibility .28s ease;
+}
+.taste-advisor-modal.open{ opacity:1; visibility:visible; pointer-events:auto; }
+.taste-advisor-backdrop{ position:absolute; inset:0; background:rgba(3,8,12,.84); backdrop-filter:blur(8px); }
+.taste-advisor-dialog{
+  position:relative; width:min(760px,100%); max-height:min(88vh,850px); overflow-y:auto;
+  padding:34px; border-radius:var(--radius); color:var(--ink); background:var(--surface);
+  border:1px solid var(--gold); box-shadow:var(--shadow);
+}
+.taste-advisor-inline .taste-advisor-dialog{
+  width:100%; max-height:none; overflow:visible; padding:30px;
+  background:var(--surface); border-color:var(--line);
+}
+.taste-advisor-inline .taste-advisor-close{ display:none; }
+.taste-advisor-close{
+  position:absolute; top:16px; inset-inline-end:16px; width:40px; height:40px; border-radius:50%;
+  display:grid; place-items:center; font-size:1.55rem; line-height:1; color:var(--ink);
+  background:var(--surface-2); border:1px solid var(--line); transition:.2s;
+}
+.taste-advisor-close:hover{ color:var(--gold-2); border-color:var(--gold); }
+.taste-advisor-head{ padding-inline:0 36px; margin-bottom:24px; }
+.taste-advisor-inline .taste-advisor-head{ padding-inline:0; text-align:center; }
+.taste-advisor-head .kicker,.taste-advisor-result .kicker{ color:var(--gold-2); font-size:.82rem; font-weight:800; }
+.taste-advisor-head h2,.taste-advisor-result h2{ margin:7px 0 14px; font-size:clamp(1.15rem,3vw,1.55rem); line-height:1.8; }
+.taste-progress{ display:flex; align-items:center; justify-content:center; gap:14px; color:var(--ink-soft); font-size:.78rem; }
+.taste-progress>div{ display:flex; gap:6px; direction:ltr; }
+.taste-progress i{ display:block; width:38px; height:4px; border-radius:10px; background:var(--line); }
+.taste-progress i.on{ background:var(--gold); }
+.taste-options{ display:grid; gap:12px; }
+.taste-advisor-inline .taste-options{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+.taste-option{
+  width:100%; display:flex; align-items:center; gap:14px; text-align:right; padding:16px 18px;
+  color:var(--ink); background:var(--surface-2); border:1px solid var(--line); border-radius:14px; transition:.2s;
+}
+.taste-advisor-inline .taste-option{ align-items:flex-start; min-height:126px; }
+.taste-option:hover{ border-color:var(--gold); transform:translateY(-1px); }
+.taste-option.selected{ border-color:var(--gold); background:rgba(79,179,217,.12); box-shadow:inset 0 0 0 1px rgba(79,179,217,.12); }
+.taste-option-mark{
+  width:27px; height:27px; flex:0 0 27px; display:grid; place-items:center; border-radius:50%;
+  border:1px solid var(--line); color:#052030; font-weight:900;
+}
+.taste-option.selected .taste-option-mark{ border-color:var(--gold); background:var(--gold); }
+.taste-option b{ display:block; font-size:.94rem; }
+.taste-option small{ display:block; color:var(--ink-soft); font-size:.78rem; line-height:1.85; margin-top:3px; }
+.taste-advisor-nav{ display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:24px; }
+.taste-advisor-modal .btn-gold,.taste-advisor-inline .btn-gold,#blend-studio .btn-gold{
+  background:linear-gradient(135deg,var(--gold-2),var(--gold)); color:#052030;
+  box-shadow:0 8px 24px -8px rgba(79,179,217,.5);
+}
+.taste-advisor-modal .btn-ghost,.taste-advisor-inline .btn-ghost{ border-color:var(--line); color:var(--ink); background:var(--surface-2); }
+.taste-advisor-result{ text-align:center; }
+.taste-result-check{
+  width:58px; height:58px; margin:0 auto 12px; display:grid; place-items:center; border-radius:50%;
+  background:var(--gold); color:#052030; font-size:1.8rem; font-weight:900; box-shadow:0 0 0 8px rgba(79,179,217,.12);
+}
+.taste-result-card{
+  display:flex; align-items:center; gap:20px; text-align:right; padding:16px; margin:20px 0 16px;
+  background:var(--bg-2); color:var(--ink); border-radius:var(--radius); border:1px solid var(--line);
+}
+.taste-result-card img{ width:138px; height:138px; flex:0 0 138px; object-fit:cover; border-radius:13px; background:var(--surface-2); }
+.taste-result-category{ color:var(--gold-2); font-size:.75rem; font-weight:800; }
+.taste-result-card h3{ margin:5px 0 10px; font-size:1.05rem; line-height:1.8; }
+.taste-result-card strong{ color:var(--gold-2); font-size:1.14rem; }
+.taste-result-card strong small{ font-size:.72rem; font-weight:600; }
+.taste-advisor-result>p{ color:var(--ink-soft); font-size:.88rem; line-height:2; }
+.taste-selection-summary{ display:flex; flex-wrap:wrap; justify-content:center; gap:7px; margin:15px 0 20px; }
+.taste-selection-summary span{ padding:5px 11px; border-radius:20px; color:var(--gold-2); background:var(--surface-2); border:1px solid var(--line); font-size:.72rem; }
+.taste-result-actions{ display:grid; gap:10px; }
+.taste-result-actions .btn{ width:100%; white-space:normal; }
+
+/* ---------- استودیو بلند ---------- */
+#blend-studio{
+  padding:76px 0; scroll-margin-top:90px; color:var(--ink);
+  background:var(--bg-2); border-block:1px solid var(--line);
+}
+#blend-studio .section-head{ margin-bottom:32px; }
+#blend-studio .section-head h2{ color:var(--ink); }
+#blend-studio .section-head p{ color:var(--ink-soft); }
+#blend-studio .kicker{ color:var(--gold-2); }
+#blend-studio .kicker::before,#blend-studio .kicker::after{ background:linear-gradient(90deg,transparent,var(--gold)); }
+#blend-studio .kicker::after{ background:linear-gradient(90deg,var(--gold),transparent); }
+.blend-layout{ display:grid; grid-template-columns:minmax(0,1.16fr) minmax(310px,.84fr); gap:28px; align-items:start; }
+.blend-panel{ padding:26px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); }
+.blend-panel h3{ margin-bottom:18px; font-size:1.05rem; }
+.blend-subhead{ margin:24px 0 12px; font-size:.9rem; color:var(--gold-2); }
+.blend-presets{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.blend-preset{
+  min-height:76px; padding:11px 12px; border-radius:13px; color:var(--ink); background:var(--surface-2);
+  border:1px solid var(--line); font-size:.8rem; font-weight:800; line-height:1.8; transition:.2s;
+}
+.blend-preset small{ display:block; color:var(--ink-soft); font-size:.68rem; font-weight:500; }
+.blend-preset:hover,.blend-preset.on{ color:var(--gold-2); border-color:var(--gold); background:rgba(79,179,217,.12); }
+.blend-sliders{ display:grid; gap:16px; }
+.blend-slider-head{ display:flex; justify-content:space-between; align-items:center; margin-bottom:5px; font-size:.84rem; font-weight:700; }
+.blend-slider-head output{ min-width:56px; padding:2px 8px; text-align:center; border-radius:8px; color:var(--gold-2); background:rgba(79,179,217,.12); font-weight:900; }
+.blend-slider{ width:100%; height:22px; accent-color:var(--gold); cursor:pointer; direction:ltr; }
+.blend-two-col{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.blend-field{ display:grid; gap:6px; margin-top:14px; }
+.blend-field label{ color:var(--ink-soft); font-size:.78rem; font-weight:700; }
+.blend-field input,.blend-field select,.blend-field textarea{
+  width:100%; min-width:0; padding:11px 13px; border-radius:11px; border:1px solid var(--line);
+  outline:none; background:var(--bg-2); color:var(--ink); font-size:.84rem; transition:border-color .2s,box-shadow .2s;
+}
+.blend-field textarea{ min-height:86px; resize:vertical; }
+.blend-field input:focus,.blend-field select:focus,.blend-field textarea:focus{ border-color:var(--gold); box-shadow:0 0 0 3px rgba(79,179,217,.13); }
+.blend-preview{
+  position:sticky; top:98px; overflow:hidden; padding:28px; border-radius:var(--radius); color:var(--ink);
+  background:var(--surface); border:1px solid var(--gold); box-shadow:var(--shadow);
+}
+.blend-preview-brand{ display:flex; justify-content:space-between; align-items:center; gap:12px; padding-bottom:16px; border-bottom:1px solid var(--line); }
+.blend-preview-brand b{ color:var(--gold-2); letter-spacing:.05em; direction:ltr; }
+.blend-preview-brand span{ padding:4px 9px; border-radius:20px; color:var(--gold-2); background:var(--surface-2); font-size:.66rem; }
+.blend-preview h3{ margin:20px 0 5px; font-size:1.28rem; line-height:1.8; overflow-wrap:anywhere; }
+.blend-preview-by{ color:var(--ink-soft); font-size:.75rem; }
+.blend-preview-leaves{ display:grid; grid-template-columns:1fr 1fr; gap:9px; margin:22px 0; }
+.blend-preview-leaf{ padding:11px 12px; border-radius:11px; background:var(--bg-2); border:1px solid var(--line); }
+.blend-preview-leaf span{ display:block; color:var(--ink-soft); font-size:.7rem; }
+.blend-preview-leaf b{ color:var(--gold-2); font-size:1.05rem; }
+.blend-preview-spec{ display:grid; gap:9px; margin-bottom:20px; }
+.blend-preview-spec>div{ display:flex; justify-content:space-between; gap:14px; padding-bottom:8px; border-bottom:1px dashed var(--line); font-size:.77rem; }
+.blend-preview-spec span{ color:var(--ink-soft); }
+.blend-preview-spec b{ text-align:left; font-weight:700; }
+.blend-pure{ padding:10px 12px; border-radius:11px; color:var(--ink); background:var(--surface-2); border:1px solid var(--line); text-align:center; font-size:.76rem; }
+.blend-preview-price{ margin:20px 0; text-align:center; color:var(--gold-2); font-size:1.55rem; font-weight:900; }
+.blend-preview-price small{ display:block; color:var(--ink-soft); font-size:.68rem; font-weight:500; }
+#blend-studio .btn{ width:100%; white-space:normal; margin-top:10px; }
+#blend-studio .btn-green{ background:linear-gradient(135deg,#3aa5c4,var(--leaf)); }
+#blend-studio .blend-note{ margin:14px 0 0; color:var(--ink-soft); font-size:.68rem; text-align:center; }
+
+@media(max-width:920px){
+  .blend-layout{ grid-template-columns:1fr; }
+  .blend-preview{ position:static; }
+  .taste-advisor-inline .taste-options{ grid-template-columns:1fr; }
+  .taste-advisor-inline .taste-option{ min-height:0; }
+}
+@media(max-width:600px){
+  .taste-advisor-modal{ padding:10px; }
+  .taste-advisor-dialog,.taste-advisor-inline .taste-advisor-dialog{ padding:26px 18px; max-height:94vh; }
+  .taste-advisor-inline .taste-advisor-dialog{ max-height:none; }
+  .taste-advisor-head{ padding-inline:0 34px; }
+  .taste-advisor-inline .taste-advisor-head{ padding-inline:0; }
+  .taste-result-card{ align-items:flex-start; gap:14px; padding:13px; }
+  .taste-result-card img{ width:96px; height:116px; flex-basis:96px; }
+  .taste-advisor-nav .btn{ padding-inline:16px; }
+  #blend-studio{ padding:54px 0; }
+  .blend-panel,.blend-preview{ padding:20px 16px; }
+  .blend-presets{ grid-template-columns:1fr; }
+  .blend-preset{ min-height:0; }
+  .blend-two-col{ grid-template-columns:1fr; gap:0; }
+}

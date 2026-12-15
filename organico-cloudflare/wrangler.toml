@@ -1,0 +1,14 @@
+name = "organico"
+main = "backend/src/index.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+[assets]
+directory = "./frontend"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mr-organico-db"
+database_id = "1b29017d-c7bd-4ef8-9233-34e93ad71577"
+migrations_dir = "database/migrations"

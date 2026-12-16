@@ -85,7 +85,7 @@
     "@type": "SearchAction",
     "target": {
       "@type": "EntryPoint",
-      "urlTemplate": "https://organico.cam/products.html?q={search_term_string}"
+      "urlTemplate": "https://organico.cam/products?q={search_term_string}"
     },
     "query-input": "required name=search_term_string"
   }
@@ -130,8 +130,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         بدون هیچ‌گونه افزودنی و ماده شیمیایی، از مزرعه تا بسته‌بندی زیپ‌دار.
       </p>
       <div class="hero-cta">
-        <a class="btn btn-gold" href="/products.html">مشاهده محصولات</a>
-        <a class="btn btn-ghost" href="/about.html">داستان برند ما</a>
+        <a class="btn btn-gold" href="/products">مشاهده محصولات</a>
+        <a class="btn btn-ghost" href="/about">داستان برند ما</a>
         <button class="btn btn-ghost" type="button" data-taste-advisor-open>مشاور انتخاب توتون</button>
       </div>
       <div class="hero-stats">
@@ -218,7 +218,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </div>
     </div>
     <div style="text-align:center;margin-top:26px" class="reveal">
-      <a class="btn btn-ghost" href="/products.html">مشاهده همه ۴۰+ محصول</a>
+      <a class="btn btn-ghost" href="/products">مشاهده همه ۴۰+ محصول</a>
     </div>
   </div>
 </section>
@@ -264,7 +264,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <li><span class="dot">✓</span><span><b>بسته‌بندی حرفه‌ای:</b> فویل زیپ‌دار برای قفل‌شدن رطوبت و عطر.</span></li>
         <li><span class="dot">✓</span><span><b>چشم‌انداز جهانی:</b> زیرساخت صادرات به منطقه و بازارهای بین‌المللی.</span></li>
       </ul>
-      <a class="btn btn-gold" href="/about.html">بیشتر درباره ما</a>
+      <a class="btn btn-gold" href="/about">بیشتر درباره ما</a>
     </div>
   </div>
 </section>
@@ -308,7 +308,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <div class="flags">
         <span>حاشیه خلیج فارس</span><span>ترکیه</span><span>اروپا</span><span>آسیای مرکزی</span><span>شرق آسیا</span>
       </div>
-      <a class="btn btn-gold" href="/about.html#export">فرصت‌های همکاری بین‌المللی</a>
+      <a class="btn btn-gold" href="/about#export">فرصت‌های همکاری بین‌المللی</a>
     </div>
   </div>
 </section>
@@ -460,7 +460,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <script src="/js/app.js"></script>
 <script src="/js/shop.js"></script>
 <script>
-  renderHeader('index.html');
+  renderHeader('/');
   renderFooter();
   ageGate();
 
@@ -476,7 +476,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     accessory: 'پیپ‌های چوبی اصیل، چوب‌سیگار برنجی، پیچ‌کن و کیف‌های چرمی — ادوات کلاسیک با کیفیت.',
   };
   document.getElementById('catsGrid').innerHTML = Object.entries(CATEGORIES).map(([key, c]) => `
-    <a class="cat-card reveal" href="/products.html?cat=${key}">
+    <a class="cat-card reveal" href="/products?cat=${key}">
       <span class="c-icon">${I[c.icon] || I.leaf}</span>
       <h3>${c.name}</h3>
       <p>${catDesc[key]}</p>
@@ -504,7 +504,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <div class="post-thumb"><img src="${a.img}" alt="${a.title}" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>
       <div class="post-body">
         <div class="post-meta"><span class="cat">${a.cat}</span><span>${a.date}</span></div>
-        <h3><a href="/article.html?id=${a.id}">${a.title}</a></h3>
+        <h3><a href="/article?id=${a.id}">${a.title}</a></h3>
         <p>${a.excerpt}</p>
         <span class="more">ادامه مطلب ←</span>
       </div>

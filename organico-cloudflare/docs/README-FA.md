@@ -92,3 +92,7 @@ npx -y wrangler@4 d1 execute mr-organico-db --remote --command "UPDATE reviews S
 - آدرس زنده: `https://organico.mr-organico.workers.dev` (Worker `organico` + دارایی‌های استاتیک داخل همان Worker؛ عکس‌های محصول هم داخل باندل هستند، دیگر پروکسی به Vercel انجام نمی‌شود.)
 - تست خودکار API انجام شده: ثبت‌نام، ورود، `/api/auth/me`، ثبت نظر (pending)، ثبت سفارش، `/api/club/me` و رد رمز اشتباه — همه سالم.
 - داده تست: یک کاربر تست و یک نظر/سفارش تست در D1 ساخته شده و می‌تواند حذف شود.
+
+
+## ?????? ??????
+- ??? ????? ???? ?? GitHub Actions ???? ?????? ?????? ??? ??????? ???.

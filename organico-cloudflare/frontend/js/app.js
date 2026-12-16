@@ -265,8 +265,8 @@ function renderHeader(active){
             `<a href="${href}" class="${active === href ? 'active' : ''}">${label}</a>`).join('')}
         </nav>
         <div class="nav-actions">
-          <a class="icon-btn" href="cart.html" aria-label="سبد خرید">
-            ${I.cart}<span class="cart-count" id="cartCount">۰</span>
+          <a class="icon-btn" href="cart.html" aria-label="سبد خرید" title="مشاهده سبد خرید">
+            <span class="sr-only">سبد خرید</span>${I.cart}<span class="cart-count" id="cartCount">۰</span>
           </a>
           <button class="icon-btn menu-toggle" id="menuToggle" aria-label="منو">${I.menu}</button>
         </div>

@@ -10,7 +10,7 @@ const SESSION_MAX_AGE = 60 * 60 * 24 * 30; // 30 days
 function json(data, status = 200, extraHeaders = {}) {
   return new Response(JSON.stringify(data), {
     status,
-    headers: { ...JSON_CT, 'cache-control': 'no-store', ...extraHeaders },
+    headers: { ...JSON_CT, 'cache-control': 'no-store', 'strict-transport-security': 'max-age=31536000; includeSubDomains; preload', ...extraHeaders },
   });
 }
 const fail = (msg, status = 400) => json({ ok: false, error: msg }, status);
@@ -211,6 +211,7 @@ export default {
     const headers = new Headers(res.headers);
     headers.set('x-content-type-options', 'nosniff');
     headers.set('referrer-policy', 'strict-origin-when-cross-origin');
+    headers.set('strict-transport-security', 'max-age=31536000; includeSubDomains; preload');
     const p = url.pathname;
     if (p.startsWith('/assets/fonts/')) headers.set('cache-control', 'public, max-age=2592000, immutable');
     else if (p.startsWith('/assets/images/')) headers.set('cache-control', 'public, max-age=604800, stale-while-revalidate=86400');

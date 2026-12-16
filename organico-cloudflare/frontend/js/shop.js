@@ -492,7 +492,7 @@ const CHEV_L = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 function featuredCard(p){
   return `
   <article class="c3d-card">
-    <a href="product.html?id=${p.id}">${productThumb(p)}</a>
+    ${productThumb(p)}
     <div class="c3d-body">
       <span class="p-cat">${CATEGORIES[p.cat].name}</span>
       <a class="c3d-name" href="product.html?id=${p.id}">${p.name}</a>
@@ -656,16 +656,17 @@ function initCoverflow(stageId, ringId, dotsId, ids){
 function buildMarquee(trackId, products){
   const track = document.getElementById(trackId);
   if(!track || !products || !products.length) return;
-  const card = p => `
-    <a class="mq-card" href="product.html?id=${p.id}">
+  const card = (p, tag) => `
+    <${tag} class="mq-card" ${tag === 'a' ? `href="product.html?id=${p.id}"` : ''}>
       <div class="mq-thumb">${productThumb(p)}</div>
       <div class="mq-body">
         <span class="mq-name">${p.name}</span>
         <span class="mq-price">${kiloOf(p) ? PRICE_FMT(kiloOf(p)) + ' <small>تومان / کیلو</small>' : PRICE_FMT(p.price) + ' <small>تومان</small>'}</span>
       </div>
-    </a>`;
-  const html = products.map(card).join('');
-  track.innerHTML = `<div class="mq-set">${html}</div><div class="mq-set" aria-hidden="true">${html}</div>`;
+    </${tag}>`;
+  const html = products.map(p => card(p, 'a')).join('');
+  const ghost = products.map(p => card(p, 'div')).join('');
+  track.innerHTML = `<div class="mq-set">${html}</div><div class="mq-set" aria-hidden="true">${ghost}</div>`;
   track.classList.add('mq-seamless');
   track.style.animationDuration = Math.max(28, products.length * 3.2) + 's';
 }

@@ -1186,3 +1186,9 @@ footer.site{ background:var(--bg-2); border-top:1px solid var(--line); margin-to
 
 /* جلوگیری از هر اسکرول افقی ناخواسته در موبایل، بدون حذف اسکرول عمودی */
 #mainContent{ overflow-x:clip; }
+
+/* متن فقط-صفحه‌خوان (برای انکورهای تصویری/آیکونی) */
+.sr-only{
+  position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+  overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+}

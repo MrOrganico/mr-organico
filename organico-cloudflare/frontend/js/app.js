@@ -216,7 +216,7 @@ function initPreloader(){
   el.setAttribute('aria-hidden', 'true');
   el.innerHTML = `
     <div class="preloader-inner">
-      <div class="preloader-logo"><img src="/assets/images/logo-512.webp" alt=""></div>
+      <div class="preloader-logo"><img src="/assets/images/logo-512.webp" alt="لوگوی مستر ارگانیکو"></div>
       <div class="preloader-brand">Mr.OrgaNico</div>
       <div class="preloader-tag">PURE BY NATURE</div>
       <span class="preloader-line"></span>

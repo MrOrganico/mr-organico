@@ -216,7 +216,7 @@ function initPreloader(){
   el.setAttribute('aria-hidden', 'true');
   el.innerHTML = `
     <div class="preloader-inner">
-      <div class="preloader-logo"><img src="/assets/images/logo-512.webp" width="512" height="512" alt="لوگوی مستر ارگانیکو"></div>
+      <div class="preloader-logo"><img src="/assets/images/logo-512.webp" alt=""></div>
       <div class="preloader-brand">Mr.OrgaNico</div>
       <div class="preloader-tag">PURE BY NATURE</div>
       <span class="preloader-line"></span>
@@ -241,20 +241,20 @@ function initPreloader(){
 function renderHeader(active){
   initPreloader();
   const links = [
-    ['/', 'خانه'],
-    ['/products', 'محصولات'],
-    ['/#taste-advisor', 'مشاور ذائقه'],
-    ['/#blend-studio', 'استودیو بلند'],
-    ['/blog', 'مجله'],
-    ['/about', 'درباره ما'],
-    ['/club', 'باشگاه مشتریان'],
-    ['/contact', 'تماس با ما'],
+    ['index.html', 'خانه'],
+    ['products.html', 'محصولات'],
+    ['index.html#taste-advisor', 'مشاور ذائقه'],
+    ['index.html#blend-studio', 'استودیو بلند'],
+    ['blog.html', 'مجله'],
+    ['about.html', 'درباره ما'],
+    ['club.html', 'باشگاه مشتریان'],
+    ['contact.html', 'تماس با ما'],
   ];
   document.getElementById('siteHeader').innerHTML = `
     <div class="topbar">🌿 ارسال رایگان برای سفارش‌های بالای <b>۵ میلیون تومان</b> — مشاوره تخصصی: <b>${PHONE}</b></div>
     <header class="site">
       <div class="container nav">
-        <a class="logo" href="/">
+        <a class="logo" href="index.html">
           <span class="logo-mark orb-mark">
             <img src="/assets/images/logo-512.webp" alt="آرم دایره‌ای Mr Organico">
           </span>
@@ -265,8 +265,8 @@ function renderHeader(active){
             `<a href="${href}" class="${active === href ? 'active' : ''}">${label}</a>`).join('')}
         </nav>
         <div class="nav-actions">
-          <a class="icon-btn" href="/cart" aria-label="سبد خرید" title="مشاهده سبد خرید">
-            <span class="sr-only">سبد خرید</span>${I.cart}<span class="cart-count" id="cartCount">۰</span>
+          <a class="icon-btn" href="cart.html" aria-label="سبد خرید">
+            ${I.cart}<span class="cart-count" id="cartCount">۰</span>
           </a>
           <button class="icon-btn menu-toggle" id="menuToggle" aria-label="منو">${I.menu}</button>
         </div>
@@ -298,7 +298,7 @@ function renderFooter(){
       <div class="container">
         <div class="footer-grid">
           <div class="footer-about">
-            <a class="logo" href="/">
+            <a class="logo" href="index.html">
               <span class="logo-mark orb-mark"><img src="/assets/images/logo-512.webp" alt="آرم دایره‌ای Mr Organico"></span>
               <span class="logo-text"><strong>Mr Organico</strong><span>ارگانیک • اصیل • خالص</span></span>
             </a>
@@ -311,28 +311,29 @@ function renderFooter(){
           <div>
             <h4>دسترسی سریع</h4>
             <ul>
-              <li><a href="/products">محصولات</a></li>
-              <li><a href="/blog">مجله تخصصی</a></li>
-              <li><a href="/about">درباره ما</a></li>
-              <li><a href="/cart">سبد خرید</a></li>
+              <li><a href="index.html">صفحه اصلی</a></li>
+              <li><a href="products.html">محصولات</a></li>
+              <li><a href="blog.html">مجله تخصصی</a></li>
+              <li><a href="about.html">درباره ما</a></li>
+              <li><a href="cart.html">سبد خرید</a></li>
             </ul>
           </div>
           <div>
             <h4>اعتماد و شفافیت</h4>
             <ul>
-              <li><a href="/faq">سوالات متداول</a></li>
-              <li><a href="/terms">قوانین و مقررات</a></li>
-              <li><a href="/returns">رویه بازگشت کالا</a></li>
-              <li><a href="/privacy">حریم خصوصی</a></li>
+              <li><a href="faq.html">سوالات متداول</a></li>
+              <li><a href="terms.html">قوانین و مقررات</a></li>
+              <li><a href="returns.html">رویه بازگشت کالا</a></li>
+              <li><a href="privacy.html">حریم خصوصی</a></li>
             </ul>
           </div>
           <div>
             <h4>دسته محصولات</h4>
             <ul>
-              <li><a href="/products?cat=tobacco">توتون و برگ ارگانیک</a></li>
-              <li><a href="/products?cat=tube">پوکه و فیلتر</a></li>
-              <li><a href="/products?cat=accessory">پیپ و ادوات</a></li>
-              <li><a href="/about#export">صادرات و همکاری بین‌المللی</a></li>
+              <li><a href="products.html?cat=tobacco">توتون و برگ ارگانیک</a></li>
+              <li><a href="products.html?cat=tube">پوکه و فیلتر</a></li>
+              <li><a href="products.html?cat=accessory">پیپ و ادوات</a></li>
+              <li><a href="about.html#export">صادرات و همکاری بین‌المللی</a></li>
             </ul>
           </div>
           <div>

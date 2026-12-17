@@ -216,7 +216,7 @@ function initPreloader(){
   el.setAttribute('aria-hidden', 'true');
   el.innerHTML = `
     <div class="preloader-inner">
-      <div class="preloader-logo"><img src="/assets/images/logo-512.webp" alt="لوگوی مستر ارگانیکو"></div>
+      <div class="preloader-logo"><img src="/assets/images/logo-512.webp" width="512" height="512" alt="لوگوی مستر ارگانیکو"></div>
       <div class="preloader-brand">Mr.OrgaNico</div>
       <div class="preloader-tag">PURE BY NATURE</div>
       <span class="preloader-line"></span>
@@ -311,7 +311,6 @@ function renderFooter(){
           <div>
             <h4>دسترسی سریع</h4>
             <ul>
-              <li><a href="/">صفحه اصلی</a></li>
               <li><a href="/products">محصولات</a></li>
               <li><a href="/blog">مجله تخصصی</a></li>
               <li><a href="/about">درباره ما</a></li>

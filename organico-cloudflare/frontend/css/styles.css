@@ -561,7 +561,7 @@ header.site{
 .mq-band::before{ inset-inline-start:0; background:linear-gradient(90deg,var(--bg),transparent); }
 .mq-band::after{ inset-inline-end:0; background:linear-gradient(270deg,var(--bg),transparent); }
 .mq-track{
-  display:flex; width:max-content; direction:ltr;
+  display:flex; width:max-content; direction:ltr; min-height:240px;
   animation:mqSlide 55s linear infinite; will-change:transform;
 }
 .mq-set{ display:flex; gap:18px; padding-inline-end:18px; flex-shrink:0; }

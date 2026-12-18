@@ -183,7 +183,7 @@ function injectProductSEO(p){
     '@context': 'https://schema.org',
     '@type': 'Product',
     name,
-    image: p.img ? [`${BASE}${p.img}`, `${BASE}images/og-image.jpg`] : [`${BASE}images/og-image.jpg`],
+    image: p.img ? [`${BASE}${p.img}`, `${BASE}assets/images/og-image.jpg`] : [`${BASE}assets/images/og-image.jpg`],
     description: jdesc,
     sku: p.id,
     mpn: p.id,

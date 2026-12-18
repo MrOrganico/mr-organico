@@ -1,5 +1,4 @@
-# Mr Organico — staging on Cloudflare workers.dev
-# قبل از اتصال دامنه اصلی، canonical/OG و sitemap با دامنه نهایی جایگزین شوند.
+# Mr Organico — دامنه اصلی روی Cloudflare Workers (organico.cam)
 User-agent: *
 Allow: /
-Sitemap: https://organico.mr-organico.workers.dev/sitemap.xml
+Sitemap: https://organico.cam/sitemap.xml

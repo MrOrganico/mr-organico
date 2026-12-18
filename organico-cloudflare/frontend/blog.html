@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>مجله تخصصی | Mr Organico</title>
 <meta name="description" content="مجله تخصصی Mr Organico؛ راهنمای خرید و انتخاب توتون ارگانیک، برگ طبیعی، پیپ دست‌ساز، استرهکوتین (structuring) و نکات سلامت — به زبان فارسی و انگلیسی.">
-<link rel="canonical" href="https://organico.mr-organico.workers.dev/blog.html">
+<link rel="canonical" href="https://organico.cam/blog">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/images/favicon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="/assets/images/favicon-512.png">
@@ -13,19 +13,19 @@
 <meta name="keywords" content="توتون ارگانیک, برگ توتون طبیعی, organic tobacco, توتون خالص, Mr Organico, میستر ارگانیک, خرید توتون, پیپ دست‌ساز, مجله توتون, مقاله توتون, استرهکوتین, structuring, راهنمای خرید توتون, blog">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Mr Organico">
+<meta property="og:site_name" content="Mr.OrgaNico">
 <meta property="og:locale" content="fa_IR">
 <meta property="og:title" content="مجله تخصصی | Mr Organico">
 <meta property="og:description" content="مجله تخصصی Mr Organico؛ راهنمای خرید و انتخاب توتون ارگانیک، برگ طبیعی، پیپ دست‌ساز، استرهکوتین (structuring) و نکات سلامت — به زبان فارسی و انگلیسی.">
-<meta property="og:url" content="https://organico.mr-organico.workers.dev/blog.html">
-<meta property="og:image" content="https://organico.mr-organico.workers.dev/assets/images/og-image.jpg">
+<meta property="og:url" content="https://organico.cam/blog">
+<meta property="og:image" content="https://organico.cam/assets/images/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Mr Organico — لوگوی رسمی برند">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="مجله تخصصی | Mr Organico">
 <meta name="twitter:description" content="مجله تخصصی Mr Organico؛ راهنمای خرید و انتخاب توتون ارگانیک، برگ طبیعی، پیپ دست‌ساز، استرهکوتین (structuring) و نکات سلامت — به زبان فارسی و انگلیسی.">
-<meta name="twitter:image" content="https://organico.mr-organico.workers.dev/assets/images/og-image.jpg">
+<meta name="twitter:image" content="https://organico.cam/assets/images/og-image.jpg">
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/styles.css">
 <style>
@@ -96,7 +96,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <script src="/js/app.js"></script>
 <script src="/js/shop.js"></script>
 <script>
-  renderHeader('blog.html');
+  renderHeader('/blog');
   renderFooter();
   ageGate();
 
@@ -106,26 +106,26 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   const allTags = [...new Set(ARTICLES.flatMap(a => a.tags || []))];
   document.getElementById('tagbar').innerHTML =
-    `<a href="/blog.html" class="${!activeTag ? 'on' : ''}">همه مقالات</a>` +
-    allTags.map(t => `<a href="/blog.html?tag=${encodeURIComponent(t)}" class="${t === activeTag ? 'on' : ''}">${t}</a>`).join('');
+    `<a href="/blog" class="${!activeTag ? 'on' : ''}">همه مقالات</a>` +
+    allTags.map(t => `<a href="/blog?tag=${encodeURIComponent(t)}" class="${t === activeTag ? 'on' : ''}">${t}</a>`).join('');
 
   const list = activeTag ? ARTICLES.filter(a => (a.tags || []).includes(activeTag)) : ARTICLES;
   document.getElementById('blogGrid').innerHTML = list.length ? list.map((a, i) => `
     <article class="post-card reveal" style="transition-delay:${i * 80}ms">
-      <a class="post-thumb" href="/article.html?id=${a.id}"><img src="${a.img}" alt="${a.title}" loading="lazy"></a>
+      <a class="post-thumb" href="/article?id=${a.id}"><img src="${a.img}" alt="${a.title}" loading="lazy"></a>
       <div class="post-body">
-        <div class="post-tags">${(a.tags || []).map(t => `<a href="/blog.html?tag=${encodeURIComponent(t)}">${t}</a>`).join('')}</div>
-        <h3><a href="/article.html?id=${a.id}">${a.title}</a></h3>
+        <div class="post-tags">${(a.tags || []).map(t => `<a href="/blog?tag=${encodeURIComponent(t)}">${t}</a>`).join('')}</div>
+        <h3><a href="/article?id=${a.id}">${a.title}</a></h3>
         ${a.enTitle ? `<p class="post-en" lang="en" dir="ltr">${a.enTitle}</p>` : ''}
         <p>${a.excerpt}</p>
-        <a class="more" href="/article.html?id=${a.id}">ادامه مطلب »</a>
+        <a class="more" href="/article?id=${a.id}">ادامه مطلب »</a>
       </div>
     </article>`).join('')
-    : `<div class="blog-empty">مقاله‌ای با این موضوع پیدا نشد 🌿 — <a href="/blog.html" style="color:var(--gold)">نمایش همه مقالات</a></div>`;
+    : `<div class="blog-empty">مقاله‌ای با این موضوع پیدا نشد 🌿 — <a href="/blog" style="color:var(--gold)">نمایش همه مقالات</a></div>`;
 
   /* ═══ داده ساخت‌یافته Blog + ItemList برای ایندکس بهتر مقالات ═══ */
   (function injectBlogSchema(){
-    const BASE = 'https://organico.mr-organico.workers.dev/';
+    const BASE = 'https://organico.cam/';
     const ISO = {
       'organic-vs-chemical':'2025-10-01','pipe-guide':'2025-09-18','storage-tips':'2025-08-09',
       'structuring-tobacco':'2025-10-11','additive-free-tobacco':'2025-10-07',
@@ -136,14 +136,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     const all = ARTICLES.map((a, i) => ({
       '@type': 'ListItem',
       position: i + 1,
-      url: BASE + 'article.html?id=' + encodeURIComponent(a.id),
+      url: BASE + 'article?id=' + encodeURIComponent(a.id),
       name: clean(a.title) + (a.enTitle ? ' — ' + clean(a.enTitle) : '')
     }));
     const blog = {
       '@context': 'https://schema.org',
       '@type': 'Blog',
-      '@id': BASE + 'blog.html#blog',
-      url: BASE + 'blog.html',
+      '@id': BASE + 'blog#blog',
+      url: BASE + 'blog',
       name: 'مجله تخصصی Mr Organico | Mr Organico Blog',
       description: 'مقالات تخصصی فارسی و انگلیسی درباره توتون ارگانیک، استرهکوتین (structuring)، پیپ و نگهداری.',
       inLanguage: ['fa', 'en'],
@@ -151,7 +151,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         '@type': 'BlogPosting',
         headline: clean(a.title),
         alternateHeadline: a.enTitle ? clean(a.enTitle) : undefined,
-        url: BASE + 'article.html?id=' + encodeURIComponent(a.id),
+        url: BASE + 'article?id=' + encodeURIComponent(a.id),
         image: BASE + a.img,
         datePublished: ISO[a.id] || '2025-01-01',
         keywords: (a.tags || []).join(', '),

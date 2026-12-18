@@ -241,20 +241,20 @@ function initPreloader(){
 function renderHeader(active){
   initPreloader();
   const links = [
-    ['index.html', 'خانه'],
-    ['products.html', 'محصولات'],
-    ['index.html#taste-advisor', 'مشاور ذائقه'],
-    ['index.html#blend-studio', 'استودیو بلند'],
-    ['blog.html', 'مجله'],
-    ['about.html', 'درباره ما'],
-    ['club.html', 'باشگاه مشتریان'],
-    ['contact.html', 'تماس با ما'],
+    ['/', 'خانه'],
+    ['/products', 'محصولات'],
+    ['/#taste-advisor', 'مشاور ذائقه'],
+    ['/#blend-studio', 'استودیو بلند'],
+    ['/blog', 'مجله'],
+    ['/about', 'درباره ما'],
+    ['/club', 'باشگاه مشتریان'],
+    ['/contact', 'تماس با ما'],
   ];
   document.getElementById('siteHeader').innerHTML = `
     <div class="topbar">🌿 ارسال رایگان برای سفارش‌های بالای <b>۵ میلیون تومان</b> — مشاوره تخصصی: <b>${PHONE}</b></div>
     <header class="site">
       <div class="container nav">
-        <a class="logo" href="index.html">
+        <a class="logo" href="/">
           <span class="logo-mark orb-mark">
             <img src="/assets/images/logo-512.webp" alt="آرم دایره‌ای Mr Organico">
           </span>
@@ -265,7 +265,7 @@ function renderHeader(active){
             `<a href="${href}" class="${active === href ? 'active' : ''}">${label}</a>`).join('')}
         </nav>
         <div class="nav-actions">
-          <a class="icon-btn" href="cart.html" aria-label="سبد خرید">
+          <a class="icon-btn" href="/cart" aria-label="سبد خرید">
             ${I.cart}<span class="cart-count" id="cartCount">۰</span>
           </a>
           <button class="icon-btn menu-toggle" id="menuToggle" aria-label="منو">${I.menu}</button>
@@ -298,7 +298,7 @@ function renderFooter(){
       <div class="container">
         <div class="footer-grid">
           <div class="footer-about">
-            <a class="logo" href="index.html">
+            <a class="logo" href="/">
               <span class="logo-mark orb-mark"><img src="/assets/images/logo-512.webp" alt="آرم دایره‌ای Mr Organico"></span>
               <span class="logo-text"><strong>Mr Organico</strong><span>ارگانیک • اصیل • خالص</span></span>
             </a>
@@ -311,29 +311,28 @@ function renderFooter(){
           <div>
             <h4>دسترسی سریع</h4>
             <ul>
-              <li><a href="index.html">صفحه اصلی</a></li>
-              <li><a href="products.html">محصولات</a></li>
-              <li><a href="blog.html">مجله تخصصی</a></li>
-              <li><a href="about.html">درباره ما</a></li>
-              <li><a href="cart.html">سبد خرید</a></li>
+              <li><a href="/products">محصولات</a></li>
+              <li><a href="/blog">مجله تخصصی</a></li>
+              <li><a href="/about">درباره ما</a></li>
+              <li><a href="/cart">سبد خرید</a></li>
             </ul>
           </div>
           <div>
             <h4>اعتماد و شفافیت</h4>
             <ul>
-              <li><a href="faq.html">سوالات متداول</a></li>
-              <li><a href="terms.html">قوانین و مقررات</a></li>
-              <li><a href="returns.html">رویه بازگشت کالا</a></li>
-              <li><a href="privacy.html">حریم خصوصی</a></li>
+              <li><a href="/faq">سوالات متداول</a></li>
+              <li><a href="/terms">قوانین و مقررات</a></li>
+              <li><a href="/returns">رویه بازگشت کالا</a></li>
+              <li><a href="/privacy">حریم خصوصی</a></li>
             </ul>
           </div>
           <div>
             <h4>دسته محصولات</h4>
             <ul>
-              <li><a href="products.html?cat=tobacco">توتون و برگ ارگانیک</a></li>
-              <li><a href="products.html?cat=tube">پوکه و فیلتر</a></li>
-              <li><a href="products.html?cat=accessory">پیپ و ادوات</a></li>
-              <li><a href="about.html#export">صادرات و همکاری بین‌المللی</a></li>
+              <li><a href="/products?cat=tobacco">توتون و برگ ارگانیک</a></li>
+              <li><a href="/products?cat=tube">پوکه و فیلتر</a></li>
+              <li><a href="/products?cat=accessory">پیپ و ادوات</a></li>
+              <li><a href="/about#export">صادرات و همکاری بین‌المللی</a></li>
             </ul>
           </div>
           <div>
@@ -341,13 +340,14 @@ function renderFooter(){
             <ul class="footer-contact">
               <li>${I.phone}<a href="tel:${PHONE_INTL}">${PHONE}</a></li>
               <li>${I.mail}<a href="mailto:info@mrorganico.com">info@mrorganico.com</a></li>
+              <li><svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg><a href="https://t.me/MrOrganicoOfficial" target="_blank" rel="noopener">@MrOrganicoOfficial</a></li>
               <li>${I.globe}صادرات به منطقه و بازار جهانی</li>
               <li>${I.headset}پشتیبانی همه‌روزه ۹ تا ۲۱</li>
             </ul>
           </div>
         </div>
         <div class="footer-bottom">
-          © تمام حقوق مادی و معنوی این وب‌سایت متعلق به برند <b>Mr Organico</b> است — مالک: مهرشاد آزادی
+          © تمام حقوق مادی و معنوی این وب‌سایت متعلق به برند <b>Mr.OrgaNico</b> است — مالک: مهرشاد آزادی
         </div>
       </div>
     </footer>`;

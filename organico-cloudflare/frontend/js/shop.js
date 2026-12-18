@@ -50,7 +50,7 @@ function productCard(p, i = 0){
     </div>
     <div class="p-body">
       <span class="p-cat">${CATEGORIES[p.cat].name}</span>
-      <a class="p-name" href="product.html?id=${p.id}">${p.name}</a>
+      <a class="p-name" href="/product?id=${p.id}">${p.name}</a>
       <div class="p-foot">
         <div class="p-price">
           ${oos
@@ -147,8 +147,8 @@ function productReviews(p){
 /* ═══════════ سئوی داینامیک صفحه محصول ═══════════
    title / meta description / canonical / JSON-LD بر اساس محصول انتخاب‌شده */
 function injectProductSEO(p){
-  const BASE = 'https://mr-organico.vercel.app/';
-  const url  = `${BASE}product.html?id=${encodeURIComponent(p.id)}`;
+  const BASE = 'https://organico.cam/';
+  const url  = `${BASE}product?id=${encodeURIComponent(p.id)}`;
   const name = p.name.replace(/[<>&"]/g, '');
   const cat  = (CATEGORIES[p.cat] || {}).name || 'محصول';
   const desc = `${name} — ${cat} از Mr Organico${p.origin ? ' (' + p.origin + ')' : ''}. ` +
@@ -232,8 +232,8 @@ function injectProductSEO(p){
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'خانه', item: BASE + 'index.html' },
-      { '@type': 'ListItem', position: 2, name: cat, item: BASE + 'products.html?cat=' + encodeURIComponent(p.cat) },
+      { '@type': 'ListItem', position: 1, name: 'خانه', item: BASE },
+      { '@type': 'ListItem', position: 2, name: cat, item: BASE + 'products?cat=' + encodeURIComponent(p.cat) },
       { '@type': 'ListItem', position: 3, name, item: url }
     ]
   };
@@ -257,7 +257,7 @@ function initProduct(){
       const c = document.head.querySelector('link[rel="canonical"]');
       if(c) c.parentNode.removeChild(c);
     })();
-    box.innerHTML = '<div class="empty-cart"><div class="big">🚫</div><p>محصول یافت نشد</p><a class="btn btn-gold" href="products.html">بازگشت به فروشگاه</a></div>';
+    box.innerHTML = '<div class="empty-cart"><div class="big">🚫</div><p>محصول یافت نشد</p><a class="btn btn-gold" href="/products">بازگشت به فروشگاه</a></div>';
     return;
   }
   document.title = `${p.name} | Mr Organico`;
@@ -287,8 +287,8 @@ function initProduct(){
 
   box.innerHTML = `
     <div class="crumbs">
-      <a href="index.html">خانه</a><span>/</span>
-      <a href="products.html?cat=${p.cat}">${CATEGORIES[p.cat].name}</a><span>/</span>
+      <a href="/">خانه</a><span>/</span>
+      <a href="/products?cat=${p.cat}">${CATEGORIES[p.cat].name}</a><span>/</span>
       <b>${p.name}</b>
     </div>
     <div class="pd-layout">
@@ -341,7 +341,7 @@ function initProduct(){
         <div class="pd-trust">
           <span>${I.check}ضمانت اصالت کالا</span>
           <span>${I.truck}ارسال سراسر کشور</span>
-          <span>${I.shield}<a href="returns.html">بازگشت تا ۷ روز</a></span>
+          <span>${I.shield}<a href="/returns">بازگشت تا ۷ روز</a></span>
         </div>
       </div>
     </div>
@@ -439,7 +439,7 @@ function initProduct(){
   const addBtn = document.getElementById('pdAdd');
   if(addBtn) addBtn.onclick = () => { const w = hasWeights(p) ? selW : null; trackAdd(w); Cart.add(p.id, 1, w); };
   const buyBtn = document.getElementById('pdBuy');
-  if(buyBtn) buyBtn.onclick = () => { const w = hasWeights(p) ? selW : null; trackAdd(w); Cart.add(p.id, 1, w); location.href = 'cart.html'; };
+  if(buyBtn) buyBtn.onclick = () => { const w = hasWeights(p) ? selW : null; trackAdd(w); Cart.add(p.id, 1, w); location.href = '/cart'; };
 
   /* ثبت دیدگاه */
   const revSend = document.getElementById('revSend');
@@ -480,7 +480,7 @@ function safeInitProduct(){
     console.error(e);
     const box = document.getElementById('pdBox');
     if(box && !box.innerHTML){
-      box.innerHTML = '<div class="empty-cart"><div class="big">⚠️</div><p>در بارگذاری محصول خطایی رخ داد. لطفاً صفحه را رفرش کنید.</p><a class="btn btn-gold" href="products.html">بازگشت به فروشگاه</a></div>';
+      box.innerHTML = '<div class="empty-cart"><div class="big">⚠️</div><p>در بارگذاری محصول خطایی رخ داد. لطفاً صفحه را رفرش کنید.</p><a class="btn btn-gold" href="/products">بازگشت به فروشگاه</a></div>';
     }
   }
 }
@@ -492,10 +492,10 @@ const CHEV_L = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 function featuredCard(p){
   return `
   <article class="c3d-card">
-    <a href="product.html?id=${p.id}">${productThumb(p)}</a>
+    <a href="/product?id=${p.id}">${productThumb(p)}</a>
     <div class="c3d-body">
       <span class="p-cat">${CATEGORIES[p.cat].name}</span>
-      <a class="c3d-name" href="product.html?id=${p.id}">${p.name}</a>
+      <a class="c3d-name" href="/product?id=${p.id}">${p.name}</a>
       <div class="c3d-foot">
         <span class="c3d-price">${kiloOf(p) ? `${PRICE_FMT(kiloOf(p))}<span class="unit">تومان / کیلو</span>` : `${PRICE_FMT(p.price)}<span class="unit">تومان</span>`}</span>
         <button class="add-btn" data-add="${p.id}" aria-label="افزودن به سبد">${I.plus}</button>
@@ -657,7 +657,7 @@ function buildMarquee(trackId, products){
   const track = document.getElementById(trackId);
   if(!track || !products || !products.length) return;
   const card = p => `
-    <a class="mq-card" href="product.html?id=${p.id}">
+    <a class="mq-card" href="/product?id=${p.id}">
       <div class="mq-thumb">${productThumb(p)}</div>
       <div class="mq-body">
         <span class="mq-name">${p.name}</span>
@@ -679,7 +679,7 @@ function initCartPage(){
     const items = Cart.read();
     Cart.badge();
     if(!items.length){
-      list.innerHTML = `<div class="empty-cart"><div class="big">🛒</div><p>سبد خرید شما خالی است</p><a class="btn btn-gold" href="products.html">مشاهده محصولات</a></div>`;
+      list.innerHTML = `<div class="empty-cart"><div class="big">🛒</div><p>سبد خرید شما خالی است</p><a class="btn btn-gold" href="/products">مشاهده محصولات</a></div>`;
       sums.innerHTML = '';
       return;
     }
@@ -692,7 +692,7 @@ function initCartPage(){
         : productThumb(line.product);
       const title = line.custom
         ? `<h4>${escapeHTML(line.name)}</h4>`
-        : `<a href="product.html?id=${line.id}"><h4>${line.name}</h4></a>`;
+        : `<a href="/product?id=${line.id}"><h4>${line.name}</h4></a>`;
       return `
       <div class="cart-item">
         <div class="ci-thumb">${thumb}</div>

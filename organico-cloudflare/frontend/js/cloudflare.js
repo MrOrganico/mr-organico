@@ -6,7 +6,7 @@
 */
 (function () {
   'use strict';
-  const page = location.pathname.split('/').pop() || 'index.html';
+  const page = location.pathname.split('/').pop().replace(/\.html$/, '') || 'index';
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const faNum = (n) => Number(n || 0).toLocaleString('fa-IR');
   const fmtDate = (s) => {
@@ -52,7 +52,7 @@
             ${d.reviews.length ? d.reviews.map((r) => `
               <div class="rev-item" style="margin-bottom:10px">
                 <div class="rev-head"><b>${esc(r.rating)}★</b><span class="rev-tag">${r.status === 'approved' ? 'منتشر شده' : r.status === 'rejected' ? 'رد شده' : 'در انتظار تأیید'}</span>
-                <a href="/product.html?id=${encodeURIComponent(r.product_id)}" style="text-decoration:underline">مشاهده محصول</a></div>
+                <a href="/product?id=${encodeURIComponent(r.product_id)}" style="text-decoration:underline">مشاهده محصول</a></div>
                 <p>${esc(r.comment)}</p>
               </div>`).join('') : '<p style="color:var(--ink-soft);font-size:.88rem">هنوز نظری ثبت نکرده‌اید. از صفحه هر محصول می‌توانید نظر واقعی ثبت کنید.</p>'}
           </div>
@@ -68,7 +68,7 @@
               </div>`;
             }).join('') : '<p style="color:var(--ink-soft);font-size:.88rem">هنوز سفارشی ثبت نکرده‌اید.</p>'}
           </div>
-          <a class="btn btn-gold" href="/products.html">شروع خرید ✨</a>
+          <a class="btn btn-gold" href="/products">شروع خرید ✨</a>
           <button class="btn btn-ghost" id="cfLogout" type="button">خروج از حساب</button>
         </div>`;
       document.getElementById('cfLogout').onclick = async () => {
@@ -155,7 +155,7 @@
     if (!me) {
       formBox.innerHTML = `<h4>نظرات واقعی مشتریان</h4>
         <p style="color:var(--ink-soft);font-size:.9rem;line-height:2">برای ثبت نظر واقعی ابتدا وارد باشگاه مشتریان شوید یا ثبت‌نام کنید.<br>
-        <a class="btn btn-gold" style="margin-top:10px" href="/club.html">ورود / عضویت در باشگاه</a></p>`;
+        <a class="btn btn-gold" style="margin-top:10px" href="/club">ورود / عضویت در باشگاه</a></p>`;
       return;
     }
     const nameInput = document.getElementById('revName');
@@ -210,14 +210,14 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    if (page === 'club.html') initClub().catch(() => {});
-    if (page === 'product.html') {
+    if (page === 'club') initClub().catch(() => {});
+    if (page === 'product') {
       // wait for original initProduct() to render, then enhance
       const t = setInterval(() => {
         if (document.querySelector('.rev-list')) { clearInterval(t); enhanceProductReviews().catch(() => {}); }
       }, 150);
       setTimeout(() => clearInterval(t), 6000);
     }
-    if (page === 'cart.html') enhanceCart();
+    if (page === 'cart') enhanceCart();
   });
 })();

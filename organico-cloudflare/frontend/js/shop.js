@@ -10,7 +10,8 @@ const W_LABEL = { 50:'۵۰ گرم', 100:'۱۰۰ گرم', 200:'۲۰۰ گرم', 30
 
 /* قیمت هر وزن: اولویت با قیمت دستی PDF، سپس فرمول‌ها.
    قیمت کیلویی: از kiloPrice یا (برای توتون‌های بسته‌ای قدیمی) قیمت × ۱۰ استخراج می‌شود
-   فرمول ۵۰ گرمی: قیمت کیلویی تقسیم بر ۲۰ × ۱.۲ (خرده‌فروشی ۲۰٪ بیشتر) */
+   فرمول ۵۰ گرمی: قیمت کیلویی تقسیم بر ۲۰ × ۱.۳۵ (خرده‌فروشی ۳۵٪ بیشتر)
+   نتیجه همه وزن‌ها تا ۱۰٬۰۰۰ تومان رند می‌شود تا قیمت خورده نشود */
 function kiloOf(p){
   return p.kiloPrice || (p.cat === 'tobacco' && p.price ? p.price * 10 : 0);
 }
@@ -20,10 +21,10 @@ function priceFor(p, w){
     const g = w || 100;
     if(p.prices && p.prices[g] != null) return p.prices[g];
     if(g === 1000) return kilo;
-    if(g === 500)  return Math.round(kilo / 2000) * 1000;
+    if(g === 500)  return Math.round(kilo / 20000) * 10000;
     let v = kilo * g / 1000;
-    if(g === 50) v *= 1.2;
-    return Math.round(v / 1000) * 1000;
+    if(g === 50) v *= 1.35;
+    return Math.round(v / 10000) * 10000;
   }
   return p.price || 0;
 }

@@ -187,10 +187,10 @@ const REVIEW_POOL = [
    کدهای ref مطابق PDF مشتری است. قیمت‌ها پس از اعلام مشتری تنظیم می‌شود
    (callForPrice = نمایش «تماس برای قیمت»). عکس‌ها پس از ارسال مشتری اضافه می‌شود. */
 PRODUCTS.push(
-  { id: 'n01', ref: 't01', cat: 'tobacco', img: '/assets/images/n01.webp', kiloPrice: 6500000, name: 'توتون کاپیتان بلک کوبا رد (پیپ)',
+  { id: 'n01', ref: 't01', cat: 'tobacco', img: '/assets/images/n01.webp', kiloPrice: 8500000, name: 'توتون کاپیتان بلک کوبا رد (پیپ)',
     aroma: 'شکلاتی، گرم و دلنشین', taste: 'خاص و شکلاتی', strength: 'قوی', cut: 'متوسط', suitable: 'پیپ',
     desc: 'کاپیتان بلک کوبا رد؛ عطری شکلاتی، گرم و دلنشین با طعمی خاص و قدرتی قوی. انتخابی شاخص برای پیپ‌کش‌های اهل عمق و عطر ماندگار.' },
-  { id: 'n02', ref: 't02', cat: 'tobacco', img: '/assets/images/n02.webp', kiloPrice: 7000000, name: 'توتون کاپیتان بلک کوبا گلد',
+  { id: 'n02', ref: 't02', cat: 'tobacco', img: '/assets/images/n02.webp', kiloPrice: 9500000, name: 'توتون کاپیتان بلک کوبا گلد',
     aroma: 'ملایم', taste: 'خاص و ملایم', strength: 'ملایم', cut: 'متوسط', suitable: 'سیگار / پیپ',
     desc: 'کاپیتان بلک کوبا گلد؛ عطری ملایم با طعمی خاص؛ نسخه‌ای ریزتر و ملایم‌تر از کاپیتان بلک قرمز — مناسب شروع روز و مصرف دوگانه پیپ و سیگار.' },
   { id: 'n03', ref: 't03', cat: 'tobacco', img: '/assets/images/n03.webp', kiloPrice: 5500000, name: 'توتون وینستون چرچیل',
